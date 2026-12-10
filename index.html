@@ -14,7 +14,8 @@
 <link rel="canonical" href="https://halkinwork.github.io/">
 <script>(function(){var r=document.documentElement,s,l;try{s=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}
 var p=new URLSearchParams(location.search);if(p.get('lang'))l=p.get('lang');if(p.get('print'))r.classList.add('print-cv');
-r.setAttribute('data-theme',s==='ardoise'||s==='papier'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'ardoise':'papier'));
+try{s=sessionStorage.getItem('theme')}catch(e){s=null}
+var mq=matchMedia('(prefers-color-scheme: dark)');function ap(){var o=null;try{o=sessionStorage.getItem('theme')}catch(e){}var d=o==='ardoise'||o==='papier'?o:(mq.matches?'ardoise':'papier');r.setAttribute('data-theme',d);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',d==='ardoise'?'#1b1f26':'#f3efe7')}ap();if(mq.addEventListener)mq.addEventListener('change',ap);
 r.lang=l==='en'?'en':'fr';})();</script>
 <style>
 @font-face { font-family: "Red Hat Display"; src: url("fonts/red-hat-display-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
@@ -337,7 +338,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 <script>
 (function(){var r=document.documentElement;
 function setLang(l){r.lang=l;document.getElementById('lang').textContent=l==='en'?'FR':'EN';try{localStorage.setItem('lang',l)}catch(e){}}
-function setTheme(t){r.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}}
+function setTheme(t){r.setAttribute('data-theme',t);try{sessionStorage.setItem('theme',t)}catch(e){}}
 document.getElementById('lang').textContent=r.lang==='en'?'FR':'EN';
 document.getElementById('lang').onclick=function(){setLang(r.lang==='en'?'fr':'en')};
 document.getElementById('theme').onclick=function(){setTheme(r.getAttribute('data-theme')==='ardoise'?'papier':'ardoise')};
