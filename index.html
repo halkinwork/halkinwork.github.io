@@ -1,97 +1,347 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-theme="papier">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roman Halkin — étudiant en architecture, je construis des outils</title>
-<meta name="description" content="Roman Halkin, étudiant en architecture à l'ENSA Paris-Est. Je construis des outils qui font gagner du temps et je publie des vidéos. Projets : Devis Sans Oublie, Unseen Numbers.">
-<meta name="theme-color" content="#1b1f26">
+<title>Roman Halkin — Architecture, outils et automatisations</title>
+<meta name="description" content="Roman Halkin, étudiant en architecture à l'ENSA Paris-Est. Projets, CV et contact : Devis Sans Oublie, Unseen Numbers.">
+<meta name="theme-color" content="#f3efe7">
 <link rel="icon" href="img/logo-h.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Roman Halkin">
-<meta property="og:description" content="Étudiant en architecture. Je construis des outils qui font gagner du temps.">
+<meta property="og:title" content="Roman Halkin — Architecture, outils et automatisations">
+<meta property="og:description" content="Étudiant en architecture à l'ENSA Paris-Est. Projets, CV et contact.">
 <meta property="og:url" content="https://halkinwork.github.io/">
 <link rel="canonical" href="https://halkinwork.github.io/">
+<script>(function(){var r=document.documentElement,s,l;try{s=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}
+var p=new URLSearchParams(location.search);if(p.get('lang'))l=p.get('lang');if(p.get('print'))r.classList.add('print-cv');
+r.setAttribute('data-theme',s==='ardoise'||s==='papier'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'ardoise':'papier'));
+r.lang=l==='en'?'en':'fr';})();</script>
 <style>
 @font-face { font-family: "Red Hat Display"; src: url("fonts/red-hat-display-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 @font-face { font-family: "Red Hat Text"; src: url("fonts/red-hat-text-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Red Hat Text"; src: url("fonts/red-hat-text-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Red Hat Mono"; src: url("fonts/red-hat-mono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 :root {
-  color-scheme: dark light;
-  --paper: oklch(23% 0.012 250); --paper-2: oklch(27.5% 0.013 250);
-  --ink: oklch(94% 0.008 85); --ink-2: oklch(86% 0.01 85); --muted: oklch(73% 0.012 85); --rule: oklch(37% 0.014 250);
-  --accent: oklch(76% 0.12 70); --accent-ink: oklch(22% 0.012 250);
+  --display: "Red Hat Display", "Red Hat Text", system-ui, sans-serif;
+  --body: "Red Hat Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Red Hat Mono", ui-monospace, "Cascadia Mono", monospace;
 }
-@media (prefers-color-scheme: light) {
-  :root {
-    --paper: oklch(96% 0.011 85); --paper-2: oklch(99% 0.005 85);
-    --ink: oklch(20% 0.008 60); --ink-2: oklch(30% 0.008 60); --muted: oklch(45% 0.012 60); --rule: oklch(87% 0.014 85);
-    --accent: oklch(58% 0.15 42); --accent-ink: oklch(99% 0.005 85);
-  }
+[data-theme="papier"] {
+  color-scheme: light;
+  --paper: oklch(96% 0.011 85); --paper-2: oklch(93% 0.014 85);
+  --ink: oklch(20% 0.008 60); --ink-2: oklch(31% 0.008 60); --muted: oklch(45% 0.012 60);
+  --rule: oklch(82% 0.014 85); --rule-strong: oklch(20% 0.008 60);
+  --accent: oklch(50% 0.15 35); --accent-ink: oklch(98% 0.005 85);
+}
+[data-theme="ardoise"] {
+  color-scheme: dark;
+  --paper: oklch(21% 0.008 60); --paper-2: oklch(25% 0.009 60);
+  --ink: oklch(94% 0.008 85); --ink-2: oklch(85% 0.01 85); --muted: oklch(72% 0.012 85);
+  --rule: oklch(36% 0.01 60); --rule-strong: oklch(94% 0.008 85);
+  --accent: oklch(74% 0.12 50); --accent-ink: oklch(20% 0.008 60);
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink-2); font: 17px/1.55 "Red Hat Text", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
-a { color: var(--ink); text-underline-offset: 4px; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { margin: 0; background: var(--paper); color: var(--ink-2); font: 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+html[lang="en"] [data-l="fr"], html:not([lang="en"]) [data-l="en"] { display: none !important; }
+a { color: var(--ink); text-underline-offset: 4px; text-decoration-thickness: 1px; }
 a:hover { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.wrap { max-width: 860px; margin: 0 auto; padding: 0 28px; }
-h1, h2 { font-family: "Red Hat Display", "Red Hat Text", system-ui, sans-serif; font-weight: 600; color: var(--ink); letter-spacing: -.03em; margin: 0; }
-h1 { font-size: clamp(38px, 7vw, 64px); line-height: 1.02; }
-h2 { font-size: 26px; line-height: 1.1; margin-bottom: 20px; }
-header { padding: 28px 0; }
-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.brand { display: flex; align-items: center; gap: 12px; font-weight: 500; text-decoration: none; }
-.brand img { width: 36px; height: 36px; border-radius: 50%; display: block; }
-nav { display: flex; gap: 20px; font-size: 15px; }
-nav a { color: var(--muted); text-decoration: none; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; color: var(--ink); margin: 0; letter-spacing: -.03em; }
+p { margin: 0; }
+.mono { font-family: var(--mono); font-size: 14px; letter-spacing: 0; }
+
+header { border-bottom: 1px solid var(--rule-strong); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 68px; }
+.brand { display: flex; align-items: center; gap: 12px; font: 600 18px/1 var(--display); letter-spacing: -.02em; text-decoration: none; color: var(--ink); }
+.brand img { width: 30px; height: 30px; border-radius: 50%; display: block; }
+nav { display: flex; align-items: center; gap: 4px 22px; flex-wrap: wrap; justify-content: flex-end; font-size: 15px; }
+nav a { text-decoration: none; color: var(--ink-2); padding: 8px 0; }
 nav a:hover { color: var(--accent); }
-.hero { padding: clamp(56px, 10vw, 112px) 0 clamp(48px, 8vw, 88px); }
-.hero p { font-size: 20px; color: var(--muted); max-width: 32em; margin: 22px 0 0; }
-section { padding: clamp(48px, 7vw, 72px) 0; border-top: 1px solid var(--rule); }
-.projects { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-.projects a { display: block; padding: 22px 24px; background: var(--paper-2); border: 1px solid var(--rule); border-radius: 10px; text-decoration: none; }
-.projects a:hover { border-color: var(--accent); }
-.projects strong { display: block; font: 600 20px/1.2 "Red Hat Display", system-ui, sans-serif; color: var(--ink); margin-bottom: 6px; }
-.projects span { color: var(--muted); font-size: 16px; }
-.key { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 6px; font-weight: 500; text-decoration: none; background: var(--accent); color: var(--accent-ink); }
-.key:hover { color: var(--accent-ink); filter: brightness(.94); }
-footer { padding: 40px 0 56px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 15px; }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+.tool { font: 500 14px/1 var(--mono); color: var(--ink-2); background: none; border: 1px solid var(--rule); border-radius: 4px; padding: 8px 10px; cursor: pointer; min-height: 36px; }
+.tool:hover { border-color: var(--ink); color: var(--ink); }
+
+.hero { padding: clamp(56px, 9vw, 112px) 0 clamp(56px, 8vw, 96px); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 96px); align-items: end; }
+.hero h1 { font-size: clamp(46px, 8.4vw, 104px); line-height: .94; letter-spacing: -.045em; }
+.hero .lead { font-size: clamp(19px, 2.1vw, 23px); line-height: 1.45; color: var(--ink-2); max-width: 22em; margin-top: 28px; }
+.title-block { border: 1px solid var(--rule-strong); }
+.title-block dl { margin: 0; display: grid; grid-template-columns: auto 1fr; }
+.title-block dt, .title-block dd { margin: 0; padding: 12px 16px; border-bottom: 1px solid var(--rule); font-size: 15px; }
+.title-block dt { font: 400 13px/1.5 var(--mono); color: var(--muted); border-right: 1px solid var(--rule); white-space: nowrap; }
+.title-block dd { color: var(--ink); }
+.title-block dt:last-of-type, .title-block dd:last-of-type { border-bottom: 0; }
+
+section { border-top: 1px solid var(--rule-strong); padding: clamp(56px, 8vw, 96px) 0; }
+.sec { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 24px clamp(32px, 6vw, 80px); }
+.sec > h2 { font-size: 15px; font-family: var(--mono); font-weight: 400; letter-spacing: 0; color: var(--muted); padding-top: 6px; }
+
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows li { border-bottom: 1px solid var(--rule); }
+.rows li:first-child { border-top: 1px solid var(--rule); }
+.row { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 8px 20px; padding: 28px 0; text-decoration: none; align-items: baseline; }
+.row .n { font: 400 14px/1 var(--mono); color: var(--muted); }
+.row h3 { font-size: clamp(24px, 3vw, 34px); line-height: 1.1; }
+.row p { color: var(--ink-2); margin-top: 8px; max-width: 34em; }
+.row .meta { font: 400 14px/1.4 var(--mono); color: var(--muted); text-align: right; white-space: nowrap; }
+.row:hover h3, .row:hover .meta { color: var(--accent); }
+
+.cv-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+.key { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border: 1px solid var(--ink); border-radius: 4px; text-decoration: none; font-weight: 500; font-size: 16px; color: var(--ink); }
+.key:hover { background: var(--ink); color: var(--paper); }
+.key--main { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.key--main:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.cv-block { padding: 0 0 36px; }
+.cv-block + .cv-block { border-top: 1px solid var(--rule); padding-top: 32px; }
+.cv-block h3 { font-size: 15px; font-family: var(--mono); font-weight: 400; letter-spacing: 0; color: var(--muted); margin-bottom: 20px; }
+.entry { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 28px; margin-bottom: 24px; }
+.entry:last-child { margin-bottom: 0; }
+.entry .when { font: 400 14px/1.7 var(--mono); color: var(--muted); }
+.entry b { color: var(--ink); font-weight: 500; }
+.entry .org { color: var(--muted); }
+.entry ul { margin: 8px 0 0; padding-left: 18px; }
+.entry li { margin-bottom: 4px; }
+.pairs { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 28px; margin: 0; }
+.pairs dt { font: 400 14px/1.7 var(--mono); color: var(--muted); }
+.pairs dd { margin: 0; }
+
+.contact-list { display: grid; gap: 4px; font-size: clamp(22px, 3vw, 32px); font-family: var(--display); font-weight: 600; letter-spacing: -.02em; line-height: 1.25; }
+.contact-note { margin-top: 20px; color: var(--muted); max-width: 32em; }
+
+footer { border-top: 1px solid var(--rule-strong); padding: 28px 0 44px; color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+.print-head { display: none; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .sec { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 20px; }
+  header .wrap { flex-direction: column; align-items: flex-start; padding-top: 14px; padding-bottom: 8px; gap: 6px; }
+  nav { justify-content: flex-start; }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 24px 0; }
+  .row .meta { text-align: left; }
+  .row .n { display: none; }
+  .entry, .pairs { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .entry { margin-bottom: 22px; }
+  .pairs dd { margin-bottom: 8px; }
+}
+@media print {
+  @page { size: A4; margin: 11mm 15mm; }
+  body { background: #fff; color: #222; font-size: 10px; line-height: 1.35; }
+  header, footer, .hero, #projets, #contact, .cv-actions, .sec > h2 { display: none !important; }
+  section { border: 0; padding: 0; }
+  .sec { display: block; }
+  .wrap { max-width: none; padding: 0; }
+  .print-head { display: block; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #222; }
+  .print-head h1 { font-size: 28px; color: #111; }
+  .print-head p { color: #444; margin-top: 4px; }
+  .print-head .mono { font-size: 11px; }
+  .cv-block { break-inside: avoid; padding-bottom: 8px; }
+  .cv-block h3 { margin-bottom: 8px; }
+  .entry ul { margin-top: 3px; }
+  .entry li { margin-bottom: 1px; }
+  .cv-block + .cv-block { padding-top: 8px; border-color: #bbb; }
+  .cv-block h3, .entry .when, .pairs dt, .entry .org { color: #555; }
+  .entry b, .pairs dd { color: #111; }
+  .entry, .pairs { grid-template-columns: 110px minmax(0, 1fr); gap: 1px 16px; margin-bottom: 6px; }
+}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <a class="brand" href="#"><img src="img/logo-h.png" alt="" width="36" height="36">Roman Halkin</a>
-    <nav aria-label="Sections"><a href="#apropos">À propos</a><a href="#projets">Projets</a><a href="#contact">Contact</a></nav>
+    <a class="brand" href="#top"><img src="img/logo-h.png" alt="" width="30" height="30">Roman Halkin</a>
+    <nav aria-label="Navigation">
+      <a href="#projets"><span data-l="fr">Projets</span><span data-l="en">Projects</span></a>
+      <a href="#cv">CV</a>
+      <a href="#contact">Contact</a>
+      <button class="tool" id="lang" type="button" aria-label="Changer de langue / Change language">EN</button>
+      <button class="tool" id="theme" type="button" aria-label="Changer le thème / Change theme">◐</button>
+    </nav>
   </div>
 </header>
-<main>
+
+<main id="top">
   <div class="wrap">
     <div class="hero">
-      <h1>Je construis des outils qui font gagner du temps.</h1>
-      <p>Étudiant en architecture à l'ENSA Paris-Est. À côté, je crée des automatisations pour les artisans et je publie des vidéos.</p>
+      <div>
+        <h1>Roman<br>Halkin</h1>
+        <p class="lead" data-l="fr">Étudiant en architecture à l'ENSA Paris-Est. Je fabrique des maquettes à l'atelier, et des outils qui automatisent le reste.</p>
+        <p class="lead" data-l="en">Architecture student at ENSA Paris-Est. I build models in the workshop, and tools that automate the rest.</p>
+      </div>
+      <div class="title-block">
+        <dl>
+          <dt data-l="fr">Études</dt><dt data-l="en">Studies</dt>
+          <dd data-l="fr">Licence d'architecture, L2</dd><dd data-l="en">Bachelor of Architecture, year 2</dd>
+          <dt data-l="fr">Atelier</dt><dt data-l="en">Workshop</dt>
+          <dd data-l="fr">Maquette et découpe laser</dd><dd data-l="en">Model-making and laser cutting</dd>
+          <dt data-l="fr">Lieu</dt><dt data-l="en">Based in</dt>
+          <dd>Champs-sur-Marne (77)</dd>
+          <dt data-l="fr">Langues</dt><dt data-l="en">Languages</dt>
+          <dd>UA · RU · FR · EN</dd>
+          <dt data-l="fr">Disponible</dt><dt data-l="en">Available</dt>
+          <dd data-l="fr">Vacances et week-ends</dd><dd data-l="en">Holidays and weekends</dd>
+        </dl>
+      </div>
     </div>
-    <section id="apropos">
-      <h2>À propos</h2>
-      <p>Je m'appelle Roman, j'ai 20 ans et j'habite en Île-de-France. J'étudie l'architecture, et je suis aussi moniteur maquette et découpe laser à l'école. Ce que j'aime : repérer une tâche qui se répète, puis la faire faire à un outil.</p>
-    </section>
-    <section id="projets">
-      <h2>Projets</h2>
-      <ul class="projects">
-        <li><a href="https://devis-sans-oublie.github.io/"><strong>Devis Sans Oublie</strong><span>Relance automatique des devis pour artisans du bâtiment, dans Gmail et Google Sheets.</span></a></li>
-        <li><a href="https://www.youtube.com/@ubin0ss"><strong>Unseen Numbers</strong><span>Chaîne YouTube : les chiffres cachés derrière le quotidien.</span></a></li>
-      </ul>
-    </section>
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>Une question, un projet, une demande de démonstration de Devis Sans Oublie : écrivez-moi.</p>
-      <p><a class="key" href="mailto:roman.halkin.d@gmail.com">roman.halkin.d@gmail.com</a></p>
-    </section>
   </div>
+
+  <section id="projets">
+    <div class="wrap sec">
+      <h2 data-l="fr">Projets</h2><h2 data-l="en">Projects</h2>
+      <ul class="rows">
+        <li><a class="row" href="https://devis-sans-oublie.github.io/">
+          <span class="n">01</span>
+          <div>
+            <h3>Devis Sans Oublie</h3>
+            <p data-l="fr">Un outil qui relance les devis des artisans du bâtiment à J+3 et J+7, directement dans Gmail et Google Sheets.</p>
+            <p data-l="en">A tool that follows up on building tradespeople's quotes on day 3 and day 7, directly in Gmail and Google Sheets.</p>
+          </div>
+          <span class="meta">2026 · <span data-l="fr">Outil</span><span data-l="en">Tool</span> ↗</span>
+        </a></li>
+        <li><a class="row" href="https://www.youtube.com/@UnseenNumberss">
+          <span class="n">02</span>
+          <div>
+            <h3>Unseen Numbers</h3>
+            <p data-l="fr">Chaîne YouTube en anglais : des chiffres et des idées expliqués en animation, réalisée entièrement en code.</p>
+            <p data-l="en">YouTube channel: numbers and ideas explained through animation, made entirely in code.</p>
+          </div>
+          <span class="meta">2026 · YouTube ↗</span>
+        </a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="cv">
+    <div class="wrap sec">
+      <h2>CV</h2>
+      <div>
+        <div class="print-head">
+          <h1>Roman Halkin</h1>
+          <p data-l="fr">Étudiant en architecture · ENSA Paris-Est</p><p data-l="en">Architecture student · ENSA Paris-Est</p>
+          <p class="mono">roman.halkin.d@gmail.com · +33 7 62 23 20 25 · Champs-sur-Marne (77)</p>
+        </div>
+        <div class="cv-actions">
+          <a class="key key--main" data-l="fr" href="Roman_Halkin_CV_FR.pdf">Télécharger le CV (PDF)</a>
+          <a class="key key--main" data-l="en" href="Roman_Halkin_CV_EN.pdf">Download CV (PDF)</a>
+        </div>
+
+        <div class="cv-block">
+          <h3 data-l="fr">Expérience</h3><h3 data-l="en">Experience</h3>
+          <div class="entry">
+            <div class="when">2026 – 2027</div>
+            <div>
+              <b data-l="fr">Moniteur, Cordée de la réussite</b><b data-l="en">Tutor, Cordée de la réussite</b>
+              <div class="org">ENSA Paris-Est</div>
+              <ul data-l="fr"><li>Animation de séances avec des lycéens pour leur faire découvrir les études d'architecture.</li></ul>
+              <ul data-l="en"><li>Running sessions with secondary-school students to introduce them to architecture studies.</li></ul>
+            </div>
+          </div>
+          <div class="entry">
+            <div class="when" data-l="fr">En cours</div><div class="when" data-l="en">Current</div>
+            <div>
+              <b data-l="fr">Moniteur d'atelier maquette et découpe laser</b><b data-l="en">Workshop monitor, model-making and laser cutting</b>
+              <div class="org">ENSA Paris-Est</div>
+              <ul data-l="fr"><li>Aide aux étudiants en maquette, utilisation des découpeuses laser, montage d'expositions.</li></ul>
+              <ul data-l="en"><li>Helping students with model-making, operating the laser cutters, setting up exhibitions.</li></ul>
+            </div>
+          </div>
+          <div class="entry">
+            <div class="when" data-l="fr">En cours</div><div class="when" data-l="en">Ongoing</div>
+            <div>
+              <b data-l="fr">Membre de l'association BAZART</b><b data-l="en">Member, BAZART association</b>
+              <div class="org" data-l="fr">Boutique de matériaux des étudiants · ENSA Paris-Est</div><div class="org" data-l="en">Student materials shop · ENSA Paris-Est</div>
+              <ul data-l="fr"><li>Vente, achats et comptabilité avec l'équipe, recrutement de nouveaux membres.</li></ul>
+              <ul data-l="en"><li>Sales, purchasing and bookkeeping with the team, recruiting new members.</li></ul>
+            </div>
+          </div>
+          <div class="entry">
+            <div class="when">2026</div>
+            <div>
+              <b data-l="fr">Outils d'automatisation, projets personnels</b><b data-l="en">Automation tools, personal projects</b>
+              <ul data-l="fr"><li>Devis Sans Oublie : relance automatique des devis (Gmail, Google Sheets, Apps Script).</li><li>Unseen Numbers : chaîne YouTube, animations et montage produits en code.</li></ul>
+              <ul data-l="en"><li>Devis Sans Oublie: automatic quote follow-ups (Gmail, Google Sheets, Apps Script).</li><li>Unseen Numbers: YouTube channel, animation and editing produced in code.</li></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="cv-block">
+          <h3 data-l="fr">Formation</h3><h3 data-l="en">Education</h3>
+          <div class="entry">
+            <div class="when" data-l="fr">2025 – présent</div><div class="when" data-l="en">2025 – present</div>
+            <div>
+              <b data-l="fr">Licence d'architecture</b><b data-l="en">Bachelor of Architecture</b>
+              <div class="org">École nationale supérieure d'architecture de Paris-Est</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cv-block">
+          <h3 data-l="fr">Compétences</h3><h3 data-l="en">Skills</h3>
+          <dl class="pairs">
+            <dt>Architecture</dt>
+            <dd data-l="fr">AutoCAD, InDesign, Photoshop, maquette, découpe laser</dd><dd data-l="en">AutoCAD, InDesign, Photoshop, model-making, laser cutting</dd>
+            <dt data-l="fr">Technique</dt><dt data-l="en">Technical</dt>
+            <dd>Python, PowerShell, Google Apps Script</dd>
+            <dt data-l="fr">Outils IA</dt><dt data-l="en">AI tools</dt>
+            <dd>Claude, Gemini</dd>
+          </dl>
+        </div>
+
+        <div class="cv-block">
+          <h3 data-l="fr">Langues</h3><h3 data-l="en">Languages</h3>
+          <dl class="pairs">
+            <dt data-l="fr">Ukrainien, russe</dt><dt data-l="en">Ukrainian, Russian</dt>
+            <dd data-l="fr">Langues maternelles</dd><dd data-l="en">Native</dd>
+            <dt data-l="fr">Français, anglais</dt><dt data-l="en">French, English</dt>
+            <dd data-l="fr">Niveau professionnel</dd><dd data-l="en">Professional working proficiency</dd>
+            <dt data-l="fr">Allemand, italien</dt><dt data-l="en">German, Italian</dt>
+            <dd data-l="fr">Notions</dd><dd data-l="en">Basic</dd>
+          </dl>
+        </div>
+
+        <div class="cv-block">
+          <h3 data-l="fr">Autre</h3><h3 data-l="en">Other</h3>
+          <p data-l="fr">Rameur de compétition, candidat maître de sport d'Ukraine (niveau national).</p>
+          <p data-l="en">Competitive rower, Candidate Master of Sport of Ukraine (national level).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap sec">
+      <h2>Contact</h2>
+      <div>
+        <div class="contact-list">
+          <a href="mailto:roman.halkin.d@gmail.com">roman.halkin.d@gmail.com</a>
+          <a href="tel:+33762232025">07 62 23 20 25</a>
+        </div>
+        <p class="contact-note" data-l="fr">Pour un stage, un job étudiant, une collaboration ou une démonstration de Devis Sans Oublie.</p>
+        <p class="contact-note" data-l="en">For an internship, a student job, a collaboration or a demo of Devis Sans Oublie.</p>
+      </div>
+    </div>
+  </section>
 </main>
+
 <footer>
-  <div class="wrap"><span>© 2026 Roman Halkin</span><a href="mentions-legales.html">Mentions légales</a></div>
+  <div class="wrap">
+    <span>© 2026 Roman Halkin</span>
+    <a href="mentions-legales.html"><span data-l="fr">Mentions légales</span><span data-l="en">Legal notice</span></a>
+  </div>
 </footer>
+
+<script>
+(function(){var r=document.documentElement;
+function setLang(l){r.lang=l;document.getElementById('lang').textContent=l==='en'?'FR':'EN';try{localStorage.setItem('lang',l)}catch(e){}}
+function setTheme(t){r.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}}
+document.getElementById('lang').textContent=r.lang==='en'?'FR':'EN';
+document.getElementById('lang').onclick=function(){setLang(r.lang==='en'?'fr':'en')};
+document.getElementById('theme').onclick=function(){setTheme(r.getAttribute('data-theme')==='ardoise'?'papier':'ardoise')};
+})();
+</script>
 </body>
 </html>
