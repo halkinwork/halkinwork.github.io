@@ -57,6 +57,8 @@ header { border-bottom: 1px solid var(--rule-strong); }
 header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 68px; }
 .brand { display: flex; align-items: center; gap: 12px; font: 600 18px/1 var(--display); letter-spacing: -.02em; text-decoration: none; color: var(--ink); }
 .brand img { width: 30px; height: 30px; border-radius: 50%; display: block; }
+.brand img.on-dark, [data-theme="ardoise"] .brand img.on-light { display: none; }
+[data-theme="ardoise"] .brand img.on-dark { display: block; }
 nav { display: flex; align-items: center; gap: 4px 22px; flex-wrap: wrap; justify-content: flex-end; font-size: 15px; }
 nav a { text-decoration: none; color: var(--ink-2); padding: 8px 0; }
 nav a:hover { color: var(--accent); }
@@ -154,7 +156,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 <body>
 <header>
   <div class="wrap">
-    <a class="brand" href="#top"><img src="img/rh-mark.png" alt="" width="30" height="30">Roman Halkin</a>
+    <a class="brand" href="#top"><img class="on-light" src="img/rh-mark.png" alt="" width="30" height="30"><img class="on-dark" src="img/rh-mark-dark.png" alt="" width="30" height="30">Roman Halkin</a>
     <nav aria-label="Navigation">
       <a href="#projets"><span data-l="fr">Projets</span><span data-l="en">Projects</span></a>
       <a href="#cv">CV</a>
