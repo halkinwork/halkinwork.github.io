@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roman Halkin — Architecture, outils et automatisations</title>
-<meta name="description" content="Roman Halkin, étudiant en architecture à l'ENSA Paris-Est. Projets, CV et contact : Devis Sans Oubli, Unseen Numbers.">
+<meta name="description" content="Roman Halkin, étudiant en architecture à l'ENSA Paris-Est. Missions sur devis (relances de devis, mise en page, plans), CV et contact.">
 <meta name="theme-color" content="#f3efe7">
 <link rel="icon" href="img/favicon.png" sizes="512x512">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -56,14 +56,14 @@ p { margin: 0; }
 
 header { border-bottom: 1px solid var(--rule-strong); }
 header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 68px; }
-.brand { display: flex; align-items: center; gap: 12px; font: 600 18px/1 var(--display); letter-spacing: -.02em; text-decoration: none; color: var(--ink); }
+.brand { min-height: 44px; display: flex; align-items: center; gap: 12px; font: 600 18px/1 var(--display); letter-spacing: -.02em; text-decoration: none; color: var(--ink); }
 .brand img { width: 30px; height: 30px; border-radius: 50%; display: block; }
 .brand img.on-dark, [data-theme="ardoise"] .brand img.on-light { display: none; }
 [data-theme="ardoise"] .brand img.on-dark { display: block; }
 nav { display: flex; align-items: center; gap: 4px 22px; flex-wrap: wrap; justify-content: flex-end; font-size: 15px; }
-nav a { text-decoration: none; color: var(--ink-2); padding: 8px 0; }
+nav a { text-decoration: none; color: var(--ink-2); padding: 12px 0; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
 nav a:hover { color: var(--accent); }
-.tool { font: 500 14px/1 var(--mono); color: var(--ink-2); background: none; border: 1px solid var(--rule); border-radius: 4px; padding: 8px 10px; cursor: pointer; min-height: 36px; }
+.tool { font: 500 14px/1 var(--mono); color: var(--ink-2); background: none; border: 1px solid var(--rule); border-radius: 4px; padding: 8px 10px; cursor: pointer; min-height: 44px; min-width: 44px; }
 .tool:hover { border-color: var(--ink); color: var(--ink); }
 
 .hero { padding: clamp(56px, 9vw, 112px) 0 clamp(56px, 8vw, 96px); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 96px); align-items: end; }
@@ -109,9 +109,11 @@ section { border-top: 1px solid var(--rule-strong); padding: clamp(56px, 8vw, 96
 .pairs dt { font: 400 14px/1.7 var(--mono); color: var(--muted); }
 .pairs dd { margin: 0; }
 
+.contact-list a { display: inline-flex; align-items: center; min-height: 44px; }
 .contact-list { display: grid; gap: 4px; font-size: clamp(22px, 3vw, 32px); font-family: var(--display); font-weight: 600; letter-spacing: -.02em; line-height: 1.25; }
 .contact-note { margin-top: 20px; color: var(--muted); max-width: 32em; }
 
+footer a { display: inline-flex; align-items: center; min-height: 44px; }
 footer { border-top: 1px solid var(--rule-strong); padding: 28px 0 44px; color: var(--muted); font-size: 14px; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 
@@ -140,7 +142,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .sec { display: block; }
   .wrap { max-width: none; padding: 0; }
   .print-head { display: block; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #222; }
-  .print-head h1 { font-size: 28px; color: #111; }
+  .print-head .ph-name { font-size: 28px; color: #111; }
   .print-head p { color: #444; margin-top: 4px; }
   .print-head .mono { font-size: 11px; }
   .cv-block { break-inside: avoid; padding-bottom: 8px; }
@@ -173,8 +175,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="hero">
       <div>
         <h1>Roman<br>Halkin</h1>
-        <p class="lead" data-l="fr">Étudiant en architecture à l'ENSA Paris-Est. Je travaille sur Photoshop, InDesign, AutoCAD et Rhino, et je conçois des outils qui automatisent le reste.</p>
-        <p class="lead" data-l="en">Architecture student at ENSA Paris-Est. I work in Photoshop, InDesign, AutoCAD and Rhino, and build tools that automate the rest.</p>
+        <p class="lead" data-l="fr">Étudiant en architecture à l'ENSA Paris-Est. Je travaille avec Photoshop, InDesign, AutoCAD et Rhino, et je conçois des outils qui automatisent le reste. Je réalise aussi, sur devis, la mise en page de dossiers et le dessin de plans.</p>
+        <p class="lead" data-l="en">Architecture student at ENSA Paris-Est. I work in Photoshop, InDesign, AutoCAD and Rhino, and build tools that automate the rest. I also take on layout and drawing work on request.</p>
       </div>
       <div class="title-block">
         <dl>
@@ -187,7 +189,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <dt data-l="fr">Langues</dt><dt data-l="en">Languages</dt>
           <dd>UA · RU · FR · EN</dd>
           <dt data-l="fr">Disponible</dt><dt data-l="en">Available</dt>
-          <dd data-l="fr">Vacances et week-ends</dd><dd data-l="en">Holidays and weekends</dd>
+          <dd data-l="fr">Missions sur devis, en parallèle des cours</dd><dd data-l="en">Projects on request, alongside classes</dd>
         </dl>
       </div>
     </div>
@@ -224,7 +226,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <h2>CV</h2>
       <div>
         <div class="print-head">
-          <h1>Roman Halkin</h1>
+          <p class="ph-name">Roman Halkin</p>
           <p data-l="fr">Étudiant en architecture · ENSA Paris-Est</p><p data-l="en">Architecture student · ENSA Paris-Est</p>
           <p class="mono">roman.halkin.d@gmail.com · +33 7 62 23 20 25 · Champs-sur-Marne (77)</p>
         </div>
@@ -236,7 +238,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="cv-block">
           <h3 data-l="fr">Expérience</h3><h3 data-l="en">Experience</h3>
           <div class="entry">
-            <div class="when">2026 – 2027</div>
+            <div class="when" data-l="fr">Depuis 2026</div><div class="when" data-l="en">Since 2026</div>
             <div>
               <b data-l="fr">Moniteur, Cordée de la réussite</b><b data-l="en">Tutor, Cordée de la réussite</b>
               <div class="org">ENSA Paris-Est</div>
@@ -324,8 +326,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <a href="mailto:roman.halkin.d@gmail.com">roman.halkin.d@gmail.com</a>
           <a href="tel:+33762232025">07 62 23 20 25</a>
         </div>
-        <p class="contact-note" data-l="fr">Pour un stage, un job étudiant, une collaboration ou une démonstration de Devis Sans Oubli.</p>
-        <p class="contact-note" data-l="en">For an internship, a student job, a collaboration or a demo of Devis Sans Oubli.</p>
+        <p class="contact-note" data-l="fr">Pour un devis (mise en page, plans, relances de devis), une collaboration, un stage ou une démonstration de Devis Sans Oubli. Réponse sous 48 h en semaine. Statut : entreprise individuelle en cours de création, début d'activité en janvier 2027.</p>
+        <p class="contact-note" data-l="en">For a quote (layout, drawings, quote follow-ups), a collaboration, an internship or a demo of Devis Sans Oubli. Reply within 48 h on weekdays. Status: sole proprietorship being set up, starting January 2027.</p>
       </div>
     </div>
   </section>
