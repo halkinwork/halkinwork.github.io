@@ -164,6 +164,12 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .entry b, .pairs dd { color: #111; }
   .entry, .pairs { grid-template-columns: 110px minmax(0, 1fr); gap: 1px 16px; margin-bottom: 6px; }
 }
+.row--work { grid-template-columns: 200px minmax(0, 1fr) auto; align-items: start; }
+.thumb { width: 200px; height: 150px; object-fit: cover; border: 1px solid var(--rule); display: block; }
+.all { margin-top: 28px; }
+@media (max-width: 560px) { .row--work { grid-template-columns: minmax(0, 1fr); } .thumb { width: 100%; height: auto; aspect-ratio: 4 / 3; margin-bottom: 8px; } }
+@media (max-width: 560px) { nav { column-gap: 10px; } }
+@media print { .thumb, .all { display: none !important; } #projets .row--work { grid-template-columns: minmax(0, 1fr) auto; } }
 </style>
 </head>
 <body>
@@ -171,7 +177,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <a class="brand" href="#top"><img class="on-light" src="img/rh-mark.png" alt="" width="30" height="30"><img class="on-dark" src="img/rh-mark-dark.png" alt="" width="30" height="30">Roman Halkin</a>
     <nav aria-label="Navigation">
-      <a href="#projets"><span data-l="fr">Projets</span><span data-l="en">Projects</span></a>
+      <a href="architecture.html">Architecture</a>
       <a href="#cv">CV</a>
       <a href="#contact">Contact</a>
       <button class="tool" id="lang" type="button" aria-label="Changer de langue / Change language">EN</button>
@@ -208,35 +214,33 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <section id="projets">
     <div class="wrap sec">
       <h2 class="keep" data-l="fr">Projets d'école</h2><h2 class="keep" data-l="en">School projects</h2>
-      <ul class="rows">
-        <li><div class="row">
-          <span class="n">01</span>
+      <div><ul class="rows">
+        <li><a class="row row--work" href="architecture.html#vincennes"><img class="thumb" src="img/archi/v_place3-800.webp" alt="Photomontage du Fil de Vincennes" width="240" height="180" loading="lazy">
           <div>
             <h3 data-l="fr">Le Fil de Vincennes</h3><h3 data-l="en">Le Fil de Vincennes</h3>
             <p data-l="fr">Trois petits bâtiments en échafaudages modulaires (bar, cinéma, scène) interrompent le trajet direct entre les arrêts de transport en commun et proposent un autre passage à travers la ville. Dessins, maquettes d'étude, photomontage.</p>
             <p data-l="en">Three small buildings made of modular scaffolding (bar, cinema, stage) break the direct route between transport stops and offer another way through the city. Drawings, study models, photomontage.</p>
           </div>
           <span class="meta">2025 – 2026</span>
-        </div></li>
-        <li><div class="row">
-          <span class="n">02</span>
+        </a></li>
+        <li><a class="row row--work" href="architecture.html#bluefest"><img class="thumb" src="img/archi/b_m500b-800.webp" alt="Maquette du site de Bluefest" width="240" height="180" loading="lazy">
           <div>
             <h3 data-l="fr">Bluefest, Onzain</h3><h3 data-l="en">Bluefest, Onzain</h3>
             <p data-l="fr">Installation temporaire et modulable en bois pour un festival sur le thème de l'eau : bar, piscine, scène. Coupes au 1:200, plan de situation au 1:500.</p>
             <p data-l="en">A temporary, modular timber installation for a water-themed festival: bar, pool, stage. Sections at 1:200, site plan at 1:500.</p>
           </div>
           <span class="meta">2024 – 2025</span>
-        </div></li>
-        <li><div class="row">
-          <span class="n">03</span>
+        </a></li>
+        <li><a class="row row--work" href="architecture.html#biblioteca"><img class="thumb" src="img/archi/lib_full-800.webp" alt="Axonométrie du Parque Biblioteca España" width="240" height="180" loading="lazy">
           <div>
             <h3 data-l="fr">Parque Biblioteca España, Medellín</h3><h3 data-l="en">Parque Biblioteca España, Medellín</h3>
             <p data-l="fr">Exercice de représentation d'un projet de Giancarlo Mazzanti : axonométrie du quartier sur son relief et des trois volumes de la bibliothèque.</p>
             <p data-l="en">Representation study of a project by Giancarlo Mazzanti: axonometric of the hillside district and the three volumes of the library.</p>
           </div>
           <span class="meta">Rhino, Photoshop</span>
-        </div></li>
+        </a></li>
       </ul>
+      <p class="all"><a class="key" href="architecture.html"><span data-l="fr">Voir les projets et le portfolio PDF</span><span data-l="en">See the projects and PDF portfolio</span></a></p></div>
     </div>
   </section>
 
