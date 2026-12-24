@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roman Halkin — Architecture, outils et automatisations</title>
-<meta name="description" content="Roman Halkin, étudiant en architecture à l'ENSA Paris-Est. Missions sur devis (relances de devis, mise en page, plans), CV et contact.">
+<title>Roman Halkin — Étudiant en architecture, recherche un stage</title>
+<meta name="description" content="Roman Halkin, étudiant en architecture (L2) à l'ENSA Paris-Est, à la recherche d'un stage d'un mois en agence. Projets, CV et contact.">
 <meta name="theme-color" content="#f3efe7">
 <link rel="icon" href="img/favicon.png" sizes="512x512">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Roman Halkin — Architecture, outils et automatisations">
-<meta property="og:description" content="Étudiant en architecture à l'ENSA Paris-Est. Projets, CV et contact.">
+<meta property="og:title" content="Roman Halkin — Étudiant en architecture, recherche un stage">
+<meta property="og:description" content="Étudiant en architecture (L2) à l'ENSA Paris-Est, à la recherche d'un stage d'un mois. Projets, CV et contact.">
 <meta property="og:url" content="https://halkinwork.github.io/">
 <link rel="canonical" href="https://halkinwork.github.io/">
 <script>(function(){var r=document.documentElement,s,l;try{s=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}
@@ -137,10 +137,20 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 @media print {
   @page { size: A4; margin: 11mm 15mm; }
   body { background: #fff; color: #222; font-size: 10px; line-height: 1.35; }
-  header, footer, .hero, #projets, #contact, .cv-actions, .sec > h2 { display: none !important; }
+  header, footer, .hero, #perso, #contact, .cv-actions, .sec > h2:not(.keep) { display: none !important; }
   section { border: 0; padding: 0; }
   .sec { display: block; }
   .wrap { max-width: none; padding: 0; }
+  main { display: flex; flex-direction: column; }
+  #cv { order: 1; }
+  #projets { order: 2; border-top: 1px solid #bbb; padding: 8px 0 0; }
+  #projets .rows li, #projets .rows li:first-child { border: 0; }
+  #projets h2 { padding: 0 0 4px; font-size: 11px; }
+  #projets .row { grid-template-columns: minmax(0, 1fr) auto; padding: 4px 0; gap: 2px 12px; }
+  #projets .row .n { display: none; }
+  #projets h3 { font-size: 11px; letter-spacing: 0; }
+  #projets .row p { margin-top: 1px; max-width: none; }
+  #projets .row .meta { font-size: 10px; text-align: right; }
   .print-head { display: block; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #222; }
   .print-head .ph-name { font-size: 28px; color: #111; }
   .print-head p { color: #444; margin-top: 4px; }
@@ -175,21 +185,21 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="hero">
       <div>
         <h1>Roman<br>Halkin</h1>
-        <p class="lead" data-l="fr">Étudiant en architecture à l'ENSA Paris-Est. Je travaille avec Photoshop, InDesign, AutoCAD et Rhino, et je conçois des outils qui automatisent le reste. Je réalise aussi, sur devis, la mise en page de dossiers et le dessin de plans.</p>
-        <p class="lead" data-l="en">Architecture student at ENSA Paris-Est. I work in Photoshop, InDesign, AutoCAD and Rhino, and build tools that automate the rest. I also take on layout and drawing work on request.</p>
+        <p class="lead" data-l="fr">Étudiant en architecture à l'ENSA Paris-Est, je cherche un stage d'un mois en agence. J'utilise AutoCAD, Rhino, InDesign et Photoshop, et je réalise des maquettes, notamment à la découpe laser.</p>
+        <p class="lead" data-l="en">Architecture student at ENSA Paris-Est, looking for a one-month internship in an architecture practice. I work in AutoCAD, Rhino, InDesign and Photoshop, make physical models and use the laser cutter.</p>
       </div>
       <div class="title-block">
         <dl>
           <dt data-l="fr">Études</dt><dt data-l="en">Studies</dt>
           <dd data-l="fr">Licence d'architecture, L2</dd><dd data-l="en">Bachelor of Architecture, year 2</dd>
           <dt data-l="fr">Atelier</dt><dt data-l="en">Workshop</dt>
-          <dd data-l="fr">Maquette et découpe laser</dd><dd data-l="en">Model-making and laser cutting</dd>
+          <dd data-l="fr">Moniteur maquette et laser</dd><dd data-l="en">Model and laser monitor</dd>
           <dt data-l="fr">Lieu</dt><dt data-l="en">Based in</dt>
           <dd>Champs-sur-Marne (77)</dd>
           <dt data-l="fr">Langues</dt><dt data-l="en">Languages</dt>
-          <dd>UA · RU · FR · EN</dd>
-          <dt data-l="fr">Disponible</dt><dt data-l="en">Available</dt>
-          <dd data-l="fr">Missions sur devis, en parallèle des cours</dd><dd data-l="en">Projects on request, alongside classes</dd>
+          <dd data-l="fr">Français, anglais · ukrainien, russe</dd><dd data-l="en">French, English · Ukrainian, Russian</dd>
+          <dt data-l="fr">Recherche</dt><dt data-l="en">Looking for</dt>
+          <dd data-l="fr">Stage d'un mois en agence</dd><dd data-l="en">One-month internship</dd>
         </dl>
       </div>
     </div>
@@ -197,8 +207,43 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
   <section id="projets">
     <div class="wrap sec">
-      <h2 data-l="fr">Projets</h2><h2 data-l="en">Projects</h2>
+      <h2 class="keep" data-l="fr">Projets d'école</h2><h2 class="keep" data-l="en">School projects</h2>
       <ul class="rows">
+        <li><div class="row">
+          <span class="n">01</span>
+          <div>
+            <h3 data-l="fr">Le Fil de Vincennes</h3><h3 data-l="en">Le Fil de Vincennes</h3>
+            <p data-l="fr">Trois petits bâtiments en échafaudages modulaires (bar, cinéma, scène) interrompent le trajet direct entre les arrêts de transport en commun et proposent un autre passage à travers la ville. Dessins, maquettes d'étude, photomontage.</p>
+            <p data-l="en">Three small buildings made of modular scaffolding (bar, cinema, stage) break the direct route between transport stops and offer another way through the city. Drawings, study models, photomontage.</p>
+          </div>
+          <span class="meta">2025 – 2026</span>
+        </div></li>
+        <li><div class="row">
+          <span class="n">02</span>
+          <div>
+            <h3 data-l="fr">Bluefest, Onzain</h3><h3 data-l="en">Bluefest, Onzain</h3>
+            <p data-l="fr">Installation temporaire et modulable en bois pour un festival sur le thème de l'eau : bar, piscine, scène. Coupes au 1:200, plan de situation au 1:500.</p>
+            <p data-l="en">A temporary, modular timber installation for a water-themed festival: bar, pool, stage. Sections at 1:200, site plan at 1:500.</p>
+          </div>
+          <span class="meta">2024 – 2025</span>
+        </div></li>
+        <li><div class="row">
+          <span class="n">03</span>
+          <div>
+            <h3 data-l="fr">Parque Biblioteca España, Medellín</h3><h3 data-l="en">Parque Biblioteca España, Medellín</h3>
+            <p data-l="fr">Exercice de représentation d'un projet de Giancarlo Mazzanti : axonométrie du quartier sur son relief et des trois volumes de la bibliothèque.</p>
+            <p data-l="en">Representation study of a project by Giancarlo Mazzanti: axonometric of the hillside district and the three volumes of the library.</p>
+          </div>
+          <span class="meta">Rhino, Photoshop</span>
+        </div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="perso">
+    <div class="wrap sec">
+      <h2 data-l="fr">Projets personnels</h2><h2 data-l="en">Personal projects</h2>
+      <ul class="rows rows--own">
         <li><a class="row" href="https://devis-sans-oubli.github.io/">
           <span class="n">01</span>
           <div>
@@ -217,6 +262,15 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           </div>
           <span class="meta">2026 · YouTube ↗</span>
         </a></li>
+        <li><a class="row" href="https://github.com/vexora-app/vexora">
+          <span class="n">03</span>
+          <div>
+            <h3>VEXORA</h3>
+            <p data-l="fr">Outil d'optimisation pour Windows, écrit en Go. Code ouvert.</p>
+            <p data-l="en">Windows optimisation tool written in Go. Open source.</p>
+          </div>
+          <span class="meta">2026 · GitHub ↗</span>
+        </a></li>
       </ul>
     </div>
   </section>
@@ -227,8 +281,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <div>
         <div class="print-head">
           <p class="ph-name">Roman Halkin</p>
-          <p data-l="fr">Étudiant en architecture · ENSA Paris-Est</p><p data-l="en">Architecture student · ENSA Paris-Est</p>
-          <p class="mono">roman.halkin.d@gmail.com · +33 7 62 23 20 25 · Champs-sur-Marne (77)</p>
+          <p data-l="fr">Étudiant en architecture (L2), ENSA Paris-Est · recherche un stage d'un mois en agence</p><p data-l="en">Architecture student (year 2), ENSA Paris-Est · looking for a one-month internship</p>
+          <p class="mono">roman.halkin.d@gmail.com · +33 7 62 23 20 25 · Champs-sur-Marne (77) · halkinwork.github.io</p>
         </div>
         <div class="cv-actions">
           <a class="key key--main" data-l="fr" href="Roman_Halkin_CV_FR.pdf">Télécharger le CV (PDF)</a>
@@ -237,15 +291,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
         <div class="cv-block">
           <h3 data-l="fr">Expérience</h3><h3 data-l="en">Experience</h3>
-          <div class="entry">
-            <div class="when" data-l="fr">Depuis 2026</div><div class="when" data-l="en">Since 2026</div>
-            <div>
-              <b data-l="fr">Moniteur, Cordée de la réussite</b><b data-l="en">Tutor, Cordée de la réussite</b>
-              <div class="org">ENSA Paris-Est</div>
-              <ul data-l="fr"><li>Animation de séances avec des lycéens pour leur faire découvrir les études d'architecture.</li></ul>
-              <ul data-l="en"><li>Running sessions with secondary-school students to introduce them to architecture studies.</li></ul>
-            </div>
-          </div>
           <div class="entry">
             <div class="when" data-l="fr">En cours</div><div class="when" data-l="en">Current</div>
             <div>
@@ -256,7 +301,23 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             </div>
           </div>
           <div class="entry">
-            <div class="when" data-l="fr">En cours</div><div class="when" data-l="en">Ongoing</div>
+            <div class="when" data-l="fr">1re année</div><div class="when" data-l="en">Year 1</div>
+            <div>
+              <b data-l="fr">Stage ouvrier sur chantier</b><b data-l="en">Construction site internship</b>
+              <div class="org">Goussainville, Tremblay-en-France</div>
+            </div>
+          </div>
+          <div class="entry">
+            <div class="when" data-l="fr">Depuis 2026</div><div class="when" data-l="en">Since 2026</div>
+            <div>
+              <b data-l="fr">Moniteur, Cordée de la réussite</b><b data-l="en">Tutor, Cordée de la réussite</b>
+              <div class="org">ENSA Paris-Est</div>
+              <ul data-l="fr"><li>Animation de séances avec des lycéens pour leur faire découvrir les études d'architecture.</li></ul>
+              <ul data-l="en"><li>Running sessions with secondary-school students to introduce them to architecture studies.</li></ul>
+            </div>
+          </div>
+          <div class="entry">
+            <div class="when" data-l="fr">Depuis sept. 2026</div><div class="when" data-l="en">Since Sept. 2026</div>
             <div>
               <b data-l="fr">Membre de l'association BAZART</b><b data-l="en">Member, BAZART association</b>
               <div class="org" data-l="fr">Boutique de matériaux des étudiants · ENSA Paris-Est</div><div class="org" data-l="en">Student materials shop · ENSA Paris-Est</div>
@@ -264,22 +325,14 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
               <ul data-l="en"><li>Sales, purchasing and bookkeeping with the team, recruiting new members.</li></ul>
             </div>
           </div>
-          <div class="entry">
-            <div class="when">2026</div>
-            <div>
-              <b data-l="fr">Outils d'automatisation, projets personnels</b><b data-l="en">Automation tools, personal projects</b>
-              <ul data-l="fr"><li>Devis Sans Oubli : relance automatique des devis (Gmail, Google Sheets, Apps Script).</li><li>Unseen Numbers : chaîne YouTube, animations et montage produits en code.</li></ul>
-              <ul data-l="en"><li>Devis Sans Oubli: automatic quote follow-ups (Gmail, Google Sheets, Apps Script).</li><li>Unseen Numbers: YouTube channel, animation and editing produced in code.</li></ul>
-            </div>
-          </div>
         </div>
 
         <div class="cv-block">
           <h3 data-l="fr">Formation</h3><h3 data-l="en">Education</h3>
           <div class="entry">
-            <div class="when" data-l="fr">2025 – présent</div><div class="when" data-l="en">2025 – present</div>
+            <div class="when" data-l="fr">2024 – présent</div><div class="when" data-l="en">2024 – present</div>
             <div>
-              <b data-l="fr">Licence d'architecture</b><b data-l="en">Bachelor of Architecture</b>
+              <b data-l="fr">Licence d'architecture</b><b data-l="en">Undergraduate degree in architecture (Licence)</b>
               <div class="org">École nationale supérieure d'architecture de Paris-Est</div>
             </div>
           </div>
@@ -311,8 +364,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
         <div class="cv-block">
           <h3 data-l="fr">Autre</h3><h3 data-l="en">Other</h3>
-          <p data-l="fr">Rameur de compétition, candidat maître de sport d'Ukraine (niveau national).</p>
-          <p data-l="en">Competitive rower, Candidate Master of Sport of Ukraine (national level).</p>
+          <p data-l="fr">Aviron en compétition, niveau national en Ukraine (candidat maître de sport).</p>
+          <p data-l="en">Competitive rowing, national level in Ukraine (Candidate Master of Sport).</p>
         </div>
       </div>
     </div>
@@ -326,8 +379,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <a href="mailto:roman.halkin.d@gmail.com">roman.halkin.d@gmail.com</a>
           <a href="tel:+33762232025">07 62 23 20 25</a>
         </div>
-        <p class="contact-note" data-l="fr">Pour un devis (mise en page, plans, relances de devis), une collaboration, un stage ou une démonstration de Devis Sans Oubli. Réponse sous 48 h en semaine. Statut : entreprise individuelle en cours de création, début d'activité en janvier 2027.</p>
-        <p class="contact-note" data-l="en">For a quote (layout, drawings, quote follow-ups), a collaboration, an internship or a demo of Devis Sans Oubli. Reply within 48 h on weekdays. Status: sole proprietorship being set up, starting January 2027.</p>
+        <p class="contact-note" data-l="fr">Pour un stage d'un mois en agence. Réponse sous 48 h en semaine.</p>
+        <p class="contact-note" data-l="en">For a one-month internship in your practice. Reply within 48 h on weekdays.</p>
       </div>
     </div>
   </section>
