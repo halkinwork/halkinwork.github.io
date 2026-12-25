@@ -184,7 +184,7 @@ header .wrap, .wrap { max-width: 1280px; padding-left: clamp(20px, 5vw, 72px); p
 .js .stage h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .stage h1 { font-size: clamp(64px, 16vw, 230px); line-height: .9; padding: 120px 5vw 0; }
 .js .stage.fail h1 { position: static; width: auto; height: auto; clip-path: none; }
-.hero { padding: 16px 0 var(--sec); grid-template-columns: minmax(0, 1fr); gap: var(--gap); align-items: start; }
+.hero { padding: 16px 0 clamp(48px, 4.5vw, 64px); grid-template-columns: minmax(0, 1fr); gap: var(--gap); align-items: start; }
 .hero .lead { margin: 0; font-size: clamp(20px, 2vw, 25px); color: var(--ink); max-width: 27em; }
 .hero .cv-actions { margin: 32px 0 0; }
 /* одна шкала кегля: 14 · 16 · 20 · 24 · заголовки */
@@ -319,41 +319,6 @@ html[lang="en"] .sheet p[data-l="fr"], html:not([lang="en"]) .sheet p[data-l="en
     <div class="wrap"><p class="all"><a class="key" href="Roman_Halkin_Portfolio.pdf"><span data-l="fr">Portfolio complet, PDF (24 pages)</span><span data-l="en">Full portfolio, PDF (24 pages, in French)</span></a></p></div>
   </section>
 
-  <section id="perso">
-    <div class="wrap sec">
-      <h2 data-l="fr">Projets personnels</h2><h2 data-l="en">Personal projects</h2>
-      <ul class="rows rows--own">
-        <li><a class="row" href="https://devis-sans-oubli.github.io/">
-          <span class="n">01</span>
-          <div>
-            <h3>Devis Sans Oubli</h3>
-            <p data-l="fr">Un outil qui relance les devis des artisans du bâtiment à J+3 et J+7, directement dans Gmail et Google Sheets.</p>
-            <p data-l="en">A tool that follows up on building tradespeople's quotes on day 3 and day 7, directly in Gmail and Google Sheets.</p>
-          </div>
-          <span class="meta">2026 · <span data-l="fr">Outil</span><span data-l="en">Tool</span> ↗</span>
-        </a></li>
-        <li><a class="row" href="https://www.youtube.com/@UnseenNumberss">
-          <span class="n">02</span>
-          <div>
-            <h3>Unseen Numbers</h3>
-            <p data-l="fr">Chaîne YouTube en anglais : des chiffres et des idées expliqués en animation, le tout généré par du code.</p>
-            <p data-l="en">YouTube channel: numbers and ideas explained through animation, made entirely in code.</p>
-          </div>
-          <span class="meta">2026 · YouTube ↗</span>
-        </a></li>
-        <li><a class="row" href="https://vexora-app.github.io/">
-          <span class="n">03</span>
-          <div>
-            <h3>VEXORA</h3>
-            <p data-l="fr">Outil d'optimisation pour Windows, écrit en Go. Code ouvert.</p>
-            <p data-l="en">Windows optimisation tool written in Go. Open source.</p>
-          </div>
-          <span class="meta">2026 · Go ↗</span>
-        </a></li>
-      </ul>
-    </div>
-  </section>
-
   <section id="cv">
     <div class="wrap sec">
       <h2>CV</h2>
@@ -453,6 +418,41 @@ html[lang="en"] .sheet p[data-l="fr"], html:not([lang="en"]) .sheet p[data-l="en
         </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="perso">
+    <div class="wrap sec">
+      <h2 data-l="fr">Projets personnels</h2><h2 data-l="en">Personal projects</h2>
+      <ul class="rows rows--own">
+        <li><a class="row" href="https://devis-sans-oubli.github.io/">
+          <span class="n">01</span>
+          <div>
+            <h3>Devis Sans Oubli</h3>
+            <p data-l="fr">Un outil qui relance les devis des artisans du bâtiment à J+3 et J+7, directement dans Gmail et Google Sheets.</p>
+            <p data-l="en">A tool that follows up on building tradespeople's quotes on day 3 and day 7, directly in Gmail and Google Sheets.</p>
+          </div>
+          <span class="meta">2026 · <span data-l="fr">Outil</span><span data-l="en">Tool</span> ↗</span>
+        </a></li>
+        <li><a class="row" href="https://www.youtube.com/@UnseenNumberss">
+          <span class="n">02</span>
+          <div>
+            <h3>Unseen Numbers</h3>
+            <p data-l="fr">Chaîne YouTube en anglais : des chiffres et des idées expliqués en animation, le tout généré par du code.</p>
+            <p data-l="en">YouTube channel: numbers and ideas explained through animation, made entirely in code.</p>
+          </div>
+          <span class="meta">2026 · YouTube ↗</span>
+        </a></li>
+        <li><a class="row" href="https://vexora-app.github.io/">
+          <span class="n">03</span>
+          <div>
+            <h3>VEXORA</h3>
+            <p data-l="fr">Outil d'optimisation pour Windows, écrit en Go. Code ouvert.</p>
+            <p data-l="en">Windows optimisation tool written in Go. Open source.</p>
+          </div>
+          <span class="meta">2026 · Go ↗</span>
+        </a></li>
+      </ul>
     </div>
   </section>
 
