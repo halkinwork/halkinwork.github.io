@@ -174,93 +174,110 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 @media screen and (max-width: 560px) { .works { grid-template-columns: minmax(0, 1fr); } }
 </style>
 <style media="screen">
+/* Одна система: два тона (стол и бумага), один акцент, шаг 8 px */
+:root { --sheet: #ede8df; --sec: clamp(64px, 9vw, 128px); --gap: 24px; }
 header { position: absolute; inset: 0 0 auto; z-index: 5; border: 0; }
 header .wrap, .wrap { max-width: 1280px; padding-left: clamp(20px, 5vw, 72px); padding-right: clamp(20px, 5vw, 72px); }
-.stage { position: relative; height: clamp(430px, 65svh, 720px); }
-.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage { position: relative; height: clamp(380px, 52svh, 580px); }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
 .js .stage h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .stage h1 { font-size: clamp(64px, 16vw, 230px); line-height: .9; padding: 120px 5vw 0; }
 .js .stage.fail h1 { position: static; width: auto; height: auto; clip-path: none; }
-.hero { padding: 8px 0 clamp(56px, 8vw, 96px); align-items: start; }
-.hero .lead { margin-top: 0; font-size: clamp(20px, 2.2vw, 27px); color: var(--ink); max-width: 24em; }
-.hero .cv-actions { margin: 28px 0 0; }
-.title-block { border-color: var(--rule-strong); }
-.key { border-color: var(--ink); }
-section { border: 0; }
-.light, #contact { background: var(--paper); color: var(--ink-2); }
-.head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 20px; }
-.head h2 { font-size: clamp(30px, 5vw, 64px); }
+.hero { padding: 16px 0 var(--sec); grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap) 72px; align-items: start; }
+.hero .lead { margin: 0; font-size: clamp(20px, 2vw, 25px); color: var(--ink); max-width: 27em; }
+.hero .cv-actions { margin: 32px 0 0; }
+.shot { display: block; text-decoration: none; }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.shot .meta { display: block; margin-top: 12px; font: 400 14px/1.5 var(--mono); color: var(--muted); }
+/* одна шкала кегля: 14 · 16 · 20 · 24 · заголовки */
+@media screen {
+  body, header a, nav a, nav a span, .sheet .desc p, #perso .row p, .cv-block p, .cv-block li, .cv-block div, .cv-block b { font-size: 16px; }
+  .hero .lead { font-size: 24px; }
+}
+@media screen and (max-width: 560px) { .hero .lead, .contact-list a { font-size: 20px; } }
+/* широкий экран: проект стоит во весь рост рядом с именем, а не под пустотой */
+@media screen and (min-width: 861px) {
+  .shot { position: relative; z-index: 1; margin-top: calc(96px - clamp(380px, 52svh, 580px)); }
+  .shot img { aspect-ratio: auto; height: clamp(440px, calc(52svh + 128px), 660px); object-position: 52% 50%; }
+}
 
-#projets { padding: 0; }
-#projets > .wrap.head { padding-top: 40px; }
-.sheet { background: var(--paper); color: var(--ink-2); overflow: hidden; }
-.sheet.dark { --ghost: #262220; border-block: 1px solid var(--rule); }
-.sheet .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px clamp(32px, 5vw, 72px); padding-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(40px, 6vw, 80px); }
-.sheet .num { position: absolute; left: clamp(12px, 4vw, 60px); top: -.12em; font: 600 clamp(170px, 24vw, 340px)/1 var(--display); letter-spacing: -.06em; color: var(--ghost); user-select: none; }
-.sheet .txt { position: relative; align-self: end; }
-.sheet h3 { font-size: clamp(30px, 3.6vw, 48px); line-height: 1.02; }
-.sheet .txt p { margin-top: 16px; max-width: 26em; }
-.sheet .meta { display: block; margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--rule); font: 400 14px/1.5 var(--mono); color: var(--muted); }
-.sheet figure { position: relative; margin: 0; }
-.sheet figure img { display: block; width: 100%; height: auto; max-height: 82svh; object-fit: contain; }
-.sheet figure.white img { background: #fff; }
-.sheet:nth-of-type(even) .txt { order: 2; }
-.sheet:nth-of-type(even) .wrap { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
-.sheet:nth-of-type(even) .num { left: auto; right: clamp(12px, 4vw, 60px); }
+section { border: 0; padding: 0 0 var(--sec); }
+#projets .head, #perso h2, #cv h2, #contact h2 { border-top: 1px solid var(--rule-strong); }
+.head h2, #perso .sec > h2, #cv .sec > h2, #contact .sec > h2 { font: 600 clamp(32px, 4.4vw, 56px)/1.05 var(--display); letter-spacing: -.03em; color: var(--ink); padding: 24px 0 0; margin: 0; }
+.head { max-width: 1280px; }
+#projets > .wrap.head { display: block; border: 0; }
+.head h2 { border-top: 1px solid var(--rule-strong); }
+#perso .sec, #cv .sec, #contact .sec { grid-template-columns: minmax(0, 1fr); gap: 48px; }
 
-.plates { background: #141414; border-bottom: 1px solid var(--rule); }
-.plates .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding-top: clamp(32px, 4vw, 56px); padding-bottom: clamp(32px, 4vw, 56px); align-items: end; }
-.plates figure { margin: 0; }
-.plates img { display: block; width: 100%; height: auto; }
-.plates figcaption { margin-top: 12px; padding-top: 10px; border-top: 1px solid #37302b; font: 400 14px/1.5 var(--mono); color: #aca196; }
-.lattice { display: block; width: 100%; height: auto; color: var(--ink); }
-.lattice path { fill: none; stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .75; }
-.js .lattice .col { opacity: 0; transform: translateY(14px); transition: opacity .35s, transform .35s; transition-delay: calc(var(--i) * 45ms); }
-.js .lattice.on .col { opacity: 1; transform: none; }
+.sheet .wrap { padding-top: 48px; }
+.sheet + .sheet .wrap { padding-top: clamp(64px, 7vw, 96px); }
+.sheet .txt { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 8px 72px; align-items: start; margin-bottom: 32px; }
+.sheet .title { display: grid; gap: 16px; }
+.sheet .num { font: 400 14px/1 var(--mono); color: var(--accent); }
+.sheet h3 { font-size: clamp(28px, 3.2vw, 44px); line-height: 1.05; }
+.sheet .desc { display: grid; gap: 16px; padding-top: 30px; }
+.sheet .meta { font: 400 14px/1.5 var(--mono); color: var(--muted); }
+.board { display: grid; gap: 8px; color: #4d4946; }
+.sheet figure { margin: 0; }
+.sheet figure img { display: block; width: 100%; }
+.board .main img { aspect-ratio: 3 / 2; height: auto; object-fit: cover; }
+.board .main.cut { padding: 24px; background: var(--sheet); }
+.board .main.cut img { object-fit: contain; mix-blend-mode: multiply; filter: brightness(1.065); }
+.plates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); padding: 48px 32px 32px; background: var(--sheet); }
+.plates figure { display: flex; flex-direction: column; }
+.plates a { display: block; margin-top: auto; }
+.plates img { height: clamp(220px, 28vw, 380px); object-fit: contain; object-position: bottom; filter: invert(1) brightness(1.09); mix-blend-mode: multiply; }
+.plates figcaption { margin-top: 16px; padding-top: 8px; border-top: 1px solid #b9b2a7; font: 400 14px/1.5 var(--mono); }
+#projets .all { margin: 48px 0 0; }
 
-#perso .sec, #cv .sec { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-#perso .sec > h2, #cv .sec > h2, #contact .sec > h2 { font: 600 clamp(30px, 5vw, 64px)/1 var(--display); letter-spacing: -.03em; color: var(--ink); }
-.rows--own { margin-top: 24px; }
+.rows--own { margin: 0; }
+.rows--own li, .rows--own li:first-child { border: 0; border-top: 1px solid var(--rule); }
 .rows--own .n { display: none; }
-@media (hover: hover) { .rows--own .row:hover { padding-left: 14px; box-shadow: inset 3px 0 0 var(--accent); } }
-.rows--own h3 { font-size: 22px; }
-.rows--own .row { grid-template-columns: minmax(0, 1fr) auto; transition: background .25s, box-shadow .25s, padding .25s; }
-#cv .sec > div { margin-top: 32px; }
-.cv-cols { columns: 2 440px; column-gap: 72px; }
-.cv-block { break-inside: avoid; }
-.cv-block + .cv-block { border-top: 0; padding-top: 0; }
-.cv-block h3 { border-top: 1px solid var(--rule-strong); padding-top: 14px; }
-#contact .sec { grid-template-columns: minmax(0, 1fr); }
-.contact-list { font-size: clamp(22px, 5.4vw, 68px); }
+.rows--own .row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 8px 72px; align-content: start; padding: 24px 0; }
+.rows--own .row > div { display: contents; }
+.rows--own h3 { grid-column: 1; grid-row: 1; font-size: 24px; }
+.rows--own p { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+.rows--own .meta { grid-column: 1; grid-row: 2; text-align: left; }
+
+#cv .cv-actions { margin: 0 0 48px; }
+.cv-cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px 72px; align-items: start; }
+.cv-cols > div { display: grid; gap: 48px; align-content: start; }
+.cv-block, .cv-block + .cv-block { border: 0; padding: 0; }
+#cv .cv-block h3 { font: 600 20px/1.3 var(--display); color: var(--ink); border-top: 1px solid var(--rule); padding-top: 16px; }
+.entry, .pairs { grid-template-columns: 144px minmax(0, 1fr); column-gap: 24px; }
+
+.contact-list { font-size: clamp(22px, 4.4vw, 56px); }
 .contact-list a { overflow-wrap: anywhere; }
-footer .wrap { padding-bottom: 0; }
-.reveal-ready figure { opacity: 0; transform: translateY(28px); transition: opacity .6s, transform .6s; }
+footer .wrap { padding-bottom: 0; align-items: center; }
+.reveal-ready figure { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
 .reveal-ready.on figure { opacity: 1; transform: none; }
 @media (max-width: 860px) {
-  .plates .wrap { grid-template-columns: minmax(0, 1fr); }
-  .sheet .wrap, .sheet:nth-of-type(even) .wrap { grid-template-columns: minmax(0, 1fr); }
-  .sheet .txt, .sheet:nth-of-type(even) .txt { order: 0; padding-top: 64px; }
+  .hero, .sheet .txt, .cv-cols { grid-template-columns: minmax(0, 1fr); }
+  .sheet .desc { padding-top: 8px; }
+  .rows--own .row { grid-template-columns: minmax(0, 1fr); }
+  .rows--own h3, .rows--own p, .rows--own .meta { grid-column: 1; grid-row: auto; }
+  .plates { grid-template-columns: minmax(0, 1fr); padding: 32px 16px 16px; gap: 32px; }
+  .plates img { height: auto; max-height: 420px; }
+  .board .main.cut { padding: 8px; }
 }
 @media (max-width: 560px) {
   header .wrap { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
   nav { width: 100%; }
   .stage { height: clamp(320px, 45svh, 460px); }
-  .rows--own .row { grid-template-columns: minmax(0, 1fr); }
-  .hero .title-block { display: none; }
-  .lattice { max-width: 72%; margin-inline: auto; }
+  .entry, .pairs { grid-template-columns: minmax(0, 1fr); }
 }
-@media (prefers-reduced-motion: reduce) { .js .lattice .col, .reveal-ready figure { opacity: 1; transform: none; transition: none; } }
+@media (prefers-reduced-motion: reduce) { .reveal-ready figure { opacity: 1; transform: none; transition: none; } }
 </style>
 <style media="print">
 :root, .light { color-scheme: light; --paper: #fff; --paper-2: #fff; --ink: #222; --ink-2: #222; --muted: #555; --rule: #bbb; --rule-strong: #222; --accent: #222; }
-.stage, .plates, .lattice, .sheet figure, .sheet .num, #projets .all { display: none !important; }
+.stage, .board, .sheet .num, #projets .all { display: none !important; }
 .sheet { padding: 0; }
 .sheet .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; padding: 3px 0; }
-.sheet .txt { display: contents; }
+.sheet .txt, .sheet .title, .sheet .desc { display: contents; }
 .sheet h3 { font-size: 11px; margin: 0; }
 .sheet .meta { font-size: 9px; }
 .sheet p { order: 3; width: 100%; margin: 0; }
-.cv-cols { display: block; }
+.cv-cols, .cv-cols > div { display: block; }
 </style>
 </head>
 <body>
@@ -288,73 +305,58 @@ footer .wrap { padding-bottom: 0; }
           <a class="key" data-l="fr" href="Roman_Halkin_CV_FR.pdf">CV (PDF)</a><a class="key" data-l="en" href="Roman_Halkin_CV_EN.pdf">CV (PDF)</a>
         </div>
       </div>
-      <div class="title-block">
-        <dl>
-          <dt data-l="fr">Études</dt><dt data-l="en">Studies</dt>
-          <dd data-l="fr">Licence d'architecture, L2</dd><dd data-l="en">Licence (undergraduate), year 2</dd>
-          <dt data-l="fr">Atelier</dt><dt data-l="en">Workshop</dt>
-          <dd data-l="fr">Moniteur d'atelier (maquette, laser)</dd><dd data-l="en">Workshop monitor (models, laser cutting)</dd>
-          <dt data-l="fr">Lieu</dt><dt data-l="en">Based in</dt>
-          <dd>Champs-sur-Marne (77)</dd>
-          <dt data-l="fr">Langues</dt><dt data-l="en">Languages</dt>
-          <dd data-l="fr">Français, anglais · ukrainien, russe</dd><dd data-l="en">French, English · Ukrainian, Russian</dd>
-        </dl>
-      </div>
+      <a class="shot" href="#projets"><img src="img/archi/v_place3-800.webp" srcset="img/archi/v_place3-800.webp 800w, img/archi/v_place3-1600.webp 1600w" sizes="(min-width: 861px) 1100px, 100vw" alt="Photomontage du Fil de Vincennes" width="1600" height="1063"><span class="meta">Le Fil de Vincennes, S2 2025–2026</span></a>
     </div>
   </div>
 
   <section id="projets">
-    <div class="wrap"><svg class="lattice" viewBox="-1 -1 562 142" aria-hidden="true"><g class="col" style="--i:0"><path d="M0 120h20v20h-20zM0 120l20 20M20 120l-20 20"/></g><g class="col" style="--i:1"><path d="M20 120h20v20h-20zM20 120l20 20M40 120l-20 20M20 100h20v20h-20zM20 100l20 20M40 100l-20 20"/></g><g class="col" style="--i:2"><path d="M40 120h20v20h-20zM40 120l20 20M60 120l-20 20M40 100h20v20h-20zM40 100l20 20M60 100l-20 20"/></g><g class="col" style="--i:3"><path d="M60 120h20v20h-20zM60 120l20 20M80 120l-20 20M60 100h20v20h-20zM60 100l20 20M80 100l-20 20M60 80h20v20h-20zM60 80l20 20M80 80l-20 20"/></g><g class="col" style="--i:4"><path d="M80 120h20v20h-20zM80 120l20 20M100 120l-20 20M80 100h20v20h-20zM80 100l20 20M100 100l-20 20M80 80h20v20h-20zM80 80l20 20M100 80l-20 20M80 60h20v20h-20zM80 60l20 20M100 60l-20 20M80 40h20v20h-20zM80 40l20 20M100 40l-20 20M80 20h20v20h-20zM80 20l20 20M100 20l-20 20"/></g><g class="col" style="--i:5"><path d="M100 120h20v20h-20zM100 120l20 20M120 120l-20 20M100 100h20v20h-20zM100 100l20 20M120 100l-20 20M100 80h20v20h-20zM100 80l20 20M120 80l-20 20M100 60h20v20h-20zM100 60l20 20M120 60l-20 20"/></g><g class="col" style="--i:6"><path d="M120 120h20v20h-20zM120 120l20 20M140 120l-20 20M120 100h20v20h-20zM120 100l20 20M140 100l-20 20"/></g><g class="col" style="--i:7"><path d="M140 120h20v20h-20zM140 120l20 20M160 120l-20 20"/></g><g class="col" style="--i:8"><path d="M160 120h20v20h-20zM160 120l20 20M180 120l-20 20M160 100h20v20h-20zM160 100l20 20M180 100l-20 20"/></g><g class="col" style="--i:9"><path d="M180 120h20v20h-20zM180 120l20 20M200 120l-20 20M180 100h20v20h-20zM180 100l20 20M200 100l-20 20M180 80h20v20h-20zM180 80l20 20M200 80l-20 20M180 60h20v20h-20zM180 60l20 20M200 60l-20 20M180 40h20v20h-20zM180 40l20 20M200 40l-20 20"/></g><g class="col" style="--i:10"><path d="M200 120h20v20h-20zM200 120l20 20M220 120l-20 20M200 100h20v20h-20zM200 100l20 20M220 100l-20 20M200 80h20v20h-20zM200 80l20 20M220 80l-20 20M200 60h20v20h-20zM200 60l20 20M220 60l-20 20M200 40h20v20h-20zM200 40l20 20M220 40l-20 20M200 20h20v20h-20zM200 20l20 20M220 20l-20 20M200 0h20v20h-20zM200 0l20 20M220 0l-20 20"/></g><g class="col" style="--i:11"><path d="M220 120h20v20h-20zM220 120l20 20M240 120l-20 20M220 100h20v20h-20zM220 100l20 20M240 100l-20 20M220 80h20v20h-20zM220 80l20 20M240 80l-20 20M220 60h20v20h-20zM220 60l20 20M240 60l-20 20"/></g><g class="col" style="--i:12"><path d="M240 120h20v20h-20zM240 120l20 20M260 120l-20 20M240 100h20v20h-20zM240 100l20 20M260 100l-20 20"/></g><g class="col" style="--i:13"><path d="M260 120h20v20h-20zM260 120l20 20M280 120l-20 20M260 100h20v20h-20zM260 100l20 20M280 100l-20 20M260 80h20v20h-20zM260 80l20 20M280 80l-20 20"/></g><g class="col" style="--i:14"><path d="M280 120h20v20h-20zM280 120l20 20M300 120l-20 20"/></g><g class="col" style="--i:15"><path d="M300 120h20v20h-20zM300 120l20 20M320 120l-20 20M300 100h20v20h-20zM300 100l20 20M320 100l-20 20"/></g><g class="col" style="--i:16"><path d="M320 120h20v20h-20zM320 120l20 20M340 120l-20 20M320 100h20v20h-20zM320 100l20 20M340 100l-20 20M320 80h20v20h-20zM320 80l20 20M340 80l-20 20M320 60h20v20h-20zM320 60l20 20M340 60l-20 20"/></g><g class="col" style="--i:17"><path d="M340 120h20v20h-20zM340 120l20 20M360 120l-20 20M340 100h20v20h-20zM340 100l20 20M360 100l-20 20M340 80h20v20h-20zM340 80l20 20M360 80l-20 20"/></g><g class="col" style="--i:18"><path d="M360 120h20v20h-20zM360 120l20 20M380 120l-20 20M360 100h20v20h-20zM360 100l20 20M380 100l-20 20"/></g><g class="col" style="--i:19"><path d="M380 120h20v20h-20zM380 120l20 20M400 120l-20 20M380 100h20v20h-20zM380 100l20 20M400 100l-20 20M380 80h20v20h-20zM380 80l20 20M400 80l-20 20M380 60h20v20h-20zM380 60l20 20M400 60l-20 20M380 40h20v20h-20zM380 40l20 20M400 40l-20 20M380 20h20v20h-20zM380 20l20 20M400 20l-20 20"/></g><g class="col" style="--i:20"><path d="M400 120h20v20h-20zM400 120l20 20M420 120l-20 20M400 100h20v20h-20zM400 100l20 20M420 100l-20 20M400 80h20v20h-20zM400 80l20 20M420 80l-20 20"/></g><g class="col" style="--i:21"><path d="M420 120h20v20h-20zM420 120l20 20M440 120l-20 20M420 100h20v20h-20zM420 100l20 20M440 100l-20 20"/></g><g class="col" style="--i:22"><path d="M440 120h20v20h-20zM440 120l20 20M460 120l-20 20"/></g><g class="col" style="--i:23"><path d="M460 120h20v20h-20zM460 120l20 20M480 120l-20 20M460 100h20v20h-20zM460 100l20 20M480 100l-20 20"/></g><g class="col" style="--i:24"><path d="M480 120h20v20h-20zM480 120l20 20M500 120l-20 20M480 100h20v20h-20zM480 100l20 20M500 100l-20 20M480 80h20v20h-20zM480 80l20 20M500 80l-20 20M480 60h20v20h-20zM480 60l20 20M500 60l-20 20"/></g><g class="col" style="--i:25"><path d="M500 120h20v20h-20zM500 120l20 20M520 120l-20 20M500 100h20v20h-20zM500 100l20 20M520 100l-20 20"/></g><g class="col" style="--i:26"><path d="M520 120h20v20h-20zM520 120l20 20M540 120l-20 20M520 100h20v20h-20zM520 100l20 20M540 100l-20 20M520 80h20v20h-20zM520 80l20 20M540 80l-20 20"/></g><g class="col" style="--i:27"><path d="M540 120h20v20h-20zM540 120l20 20M560 120l-20 20"/></g></svg></div>
     <div class="wrap head"><h2 class="keep" data-l="fr">Projets d'école</h2><h2 class="keep" data-l="en">School projects</h2></div>
     <div class="sheets">
-      <article class="sheet light">
+      <article class="sheet">
         <div class="wrap">
-          <span class="num" aria-hidden="true">01</span>
           <div class="txt">
-            <h3 data-l="fr">Le Fil de Vincennes</h3><h3 data-l="en">Le Fil de Vincennes</h3>
-            <p data-l="fr">Trois petits bâtiments en échafaudages (bar, cinéma, scène) sur la place de la gare, un passage obligé entre deux transports.</p>
-            <p data-l="en">Three small scaffolding buildings (bar, cinema, stage) on the station square, which people cross between two modes of transport.</p>
-            <span class="meta"><span data-l="fr">S2 2025–2026 · projet individuel</span><span data-l="en">Spring 2026 · individual project</span></span>
+            <div class="title"><span class="num" aria-hidden="true">01</span><h3 data-l="fr">Le Fil de Vincennes</h3><h3 data-l="en">Le Fil de Vincennes</h3></div>
+            <div class="desc"><p data-l="fr">Trois petits bâtiments en échafaudages (bar, cinéma, scène) sur la place de la gare, un passage obligé entre deux arrêts de transport en commun.</p><p data-l="en">Three small scaffolding buildings (bar, cinema, stage) on the station square, which people cross between two modes of transport.</p><span class="meta"><span data-l="fr">S2 2025–2026 · projet individuel</span><span data-l="en">Spring 2026 · individual project</span></span></div>
           </div>
-          <figure class=""><img src="img/archi/v_place3-800.webp" srcset="img/archi/v_place3-800.webp 800w, img/archi/v_place3-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 800px" alt="Photomontage du Fil de Vincennes" width="1600" height="1063" loading="lazy"></figure>
-        </div>
-      </article>
-      <div class="plates"><div class="wrap">
+          <div class="board">
+            <figure class="main"><img src="img/archi/v_place3-800.webp" srcset="img/archi/v_place3-800.webp 800w, img/archi/v_place3-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 800px" alt="Photomontage du Fil de Vincennes" width="1600" height="1063" loading="lazy"></figure>
+            <div class="plates">
           <figure><a href="img/archi/pl_v_bar.webp"><img src="img/archi/pl_v_bar.webp" alt="Food court / bar, coupe et plan" width="1400" height="838" loading="lazy"></a><figcaption><span data-l="fr">Food court / bar, coupe et plan</span><span data-l="en">Food court / bar, section and plan</span></figcaption></figure>
           <figure><a href="img/archi/pl_v_cine.webp"><img src="img/archi/pl_v_cine.webp" alt="Cinéma, coupe et plan" width="821" height="1215" loading="lazy"></a><figcaption><span data-l="fr">Cinéma, coupe et plan</span><span data-l="en">Cinema, section and plan</span></figcaption></figure>
           <figure><a href="img/archi/pl_v_scene.webp"><img src="img/archi/pl_v_scene.webp" alt="Scène, coupe et plan" width="1400" height="1275" loading="lazy"></a><figcaption><span data-l="fr">Scène, coupe et plan</span><span data-l="en">Stage, section and plan</span></figcaption></figure>
-      </div></div>
-      <article class="sheet dark">
-        <div class="wrap">
-          <span class="num" aria-hidden="true">02</span>
-          <div class="txt">
-            <h3 data-l="fr">Bluefest, Onzain</h3><h3 data-l="en">Bluefest, Onzain</h3>
-            <p data-l="fr">Installation en bois pour un festival sur l'eau.</p>
-            <p data-l="en">Timber installation for a water festival.</p>
-            <span class="meta"><span data-l="fr">S2 2024–2025 · projet individuel</span><span data-l="en">Spring 2025 · individual project</span></span>
+            </div>
           </div>
-          <figure class=""><img src="img/archi/b_m500b-800.webp" srcset="img/archi/b_m500b-800.webp 800w, img/archi/b_m500b-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 800px" alt="Maquette du site de Bluefest" width="1600" height="1168" loading="lazy"></figure>
         </div>
       </article>
-      <div class="plates"><div class="wrap">
+      <article class="sheet">
+        <div class="wrap">
+          <div class="txt">
+            <div class="title"><span class="num" aria-hidden="true">02</span><h3 data-l="fr">Bluefest, Onzain</h3><h3 data-l="en">Bluefest, Onzain</h3></div>
+            <div class="desc"><p data-l="fr">Installation en bois pour un festival sur le thème de l'eau.</p><p data-l="en">Timber installation for a water-themed festival.</p><span class="meta"><span data-l="fr">S2 2024–2025 · projet individuel</span><span data-l="en">Spring 2025 · individual project</span></span></div>
+          </div>
+          <div class="board">
+            <figure class="main"><img src="img/archi/b_m500b-800.webp" srcset="img/archi/b_m500b-800.webp 800w, img/archi/b_m500b-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 800px" alt="Maquette du site de Bluefest" width="1600" height="1168" loading="lazy"></figure>
+            <div class="plates">
           <figure><a href="img/archi/pl_b_bar.webp"><img src="img/archi/pl_b_bar.webp" alt="Bar, coupe et plan" width="1400" height="1341" loading="lazy"></a><figcaption><span data-l="fr">Bar, coupe et plan</span><span data-l="en">Bar, section and plan</span></figcaption></figure>
           <figure><a href="img/archi/pl_b_scene.webp"><img src="img/archi/pl_b_scene.webp" alt="Scène, coupe et plan" width="1255" height="1400" loading="lazy"></a><figcaption><span data-l="fr">Scène, coupe et plan</span><span data-l="en">Stage, section and plan</span></figcaption></figure>
           <figure><a href="img/archi/pl_b_pool.webp"><img src="img/archi/pl_b_pool.webp" alt="Piscine, coupes" width="1204" height="761" loading="lazy"></a><figcaption><span data-l="fr">Piscine, coupes</span><span data-l="en">Pool, sections</span></figcaption></figure>
-      </div></div>
-      <article class="sheet light">
-        <div class="wrap">
-          <span class="num" aria-hidden="true">03</span>
-          <div class="txt">
-            <h3 data-l="fr">Parque Biblioteca España, Medellín</h3><h3 data-l="en">Parque Biblioteca España, Medellín</h3>
-            <p data-l="fr">Représentation d'un projet de Giancarlo Mazzanti.</p>
-            <p data-l="en">Representation study of a project by Giancarlo Mazzanti.</p>
-            <span class="meta"><span data-l="fr">Projet individuel · Rhino, Photoshop</span><span data-l="en">Individual project · Rhino, Photoshop</span></span>
+            </div>
           </div>
-          <figure class="white"><img src="img/archi/lib_full-800.webp" srcset="img/archi/lib_full-800.webp 800w, img/archi/lib_full-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 800px" alt="Axonométrie du Parque Biblioteca España" width="1600" height="1121" loading="lazy"></figure>
+        </div>
+      </article>
+      <article class="sheet">
+        <div class="wrap">
+          <div class="txt">
+            <div class="title"><span class="num" aria-hidden="true">03</span><h3 data-l="fr">Parque Biblioteca España, Medellín</h3><h3 data-l="en">Parque Biblioteca España, Medellín</h3></div>
+            <div class="desc"><p data-l="fr">Représentation d'un projet de Giancarlo Mazzanti.</p><p data-l="en">Representation study of a project by Giancarlo Mazzanti.</p><span class="meta"><span data-l="fr">Projet individuel · Rhino, Photoshop</span><span data-l="en">Individual project · Rhino, Photoshop</span></span></div>
+          </div>
+          <div class="board">
+            <figure class="main cut"><img src="img/archi/lib_full-800.webp" srcset="img/archi/lib_full-800.webp 800w, img/archi/lib_full-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 800px" alt="Axonométrie du Parque Biblioteca España" width="1600" height="1121" loading="lazy"></figure>
+          </div>
         </div>
       </article>
     </div>
-    <div class="wrap"><p class="all" style="padding:32px 0 8px"><a class="key" href="Roman_Halkin_Portfolio.pdf"><span data-l="fr">Portfolio complet, PDF (24 pages)</span><span data-l="en">Full portfolio, PDF (24 pages, in French)</span></a></p></div>
+    <div class="wrap"><p class="all"><a class="key" href="Roman_Halkin_Portfolio.pdf"><span data-l="fr">Portfolio complet, PDF (24 pages)</span><span data-l="en">Full portfolio, PDF (24 pages, in French)</span></a></p></div>
   </section>
 
   <section id="perso">
@@ -374,7 +376,7 @@ footer .wrap { padding-bottom: 0; }
           <span class="n">02</span>
           <div>
             <h3>Unseen Numbers</h3>
-            <p data-l="fr">Chaîne YouTube en anglais : des chiffres et des idées expliqués en animation, réalisée entièrement en code.</p>
+            <p data-l="fr">Chaîne YouTube en anglais : des chiffres et des idées expliqués en animation, le tout généré par du code.</p>
             <p data-l="en">YouTube channel: numbers and ideas explained through animation, made entirely in code.</p>
           </div>
           <span class="meta">2026 · YouTube ↗</span>
@@ -392,7 +394,7 @@ footer .wrap { padding-bottom: 0; }
     </div>
   </section>
 
-  <section id="cv" class="light">
+  <section id="cv">
     <div class="wrap sec">
       <h2>CV</h2>
       <div>
@@ -402,11 +404,12 @@ footer .wrap { padding-bottom: 0; }
           <p class="mono">roman.halkin.d@gmail.com · +33 7 62 23 20 25 · Champs-sur-Marne (77) · halkinwork.github.io</p>
         </div>
         <div class="cv-actions">
-          <a class="key key--main" data-l="fr" href="Roman_Halkin_CV_FR.pdf">Télécharger le CV (PDF)</a>
-          <a class="key key--main" data-l="en" href="Roman_Halkin_CV_EN.pdf">Download CV (PDF)</a>
+          <a class="key" data-l="fr" href="Roman_Halkin_CV_FR.pdf">Télécharger le CV (PDF)</a>
+          <a class="key" data-l="en" href="Roman_Halkin_CV_EN.pdf">Download CV (PDF)</a>
         </div>
 
         <div class="cv-cols">
+        <div>
         <div class="cv-block">
           <h3 data-l="fr">Expérience</h3><h3 data-l="en">Experience</h3>
           <div class="entry">
@@ -456,6 +459,8 @@ footer .wrap { padding-bottom: 0; }
           </div>
         </div>
 
+        </div>
+        <div>
         <div class="cv-block">
           <h3 data-l="fr">Compétences</h3><h3 data-l="en">Skills</h3>
           <dl class="pairs">
@@ -484,6 +489,7 @@ footer .wrap { padding-bottom: 0; }
           <h3 data-l="fr">Autre</h3><h3 data-l="en">Other</h3>
           <p data-l="fr">Aviron en compétition, niveau national en Ukraine (candidat maître de sport).</p>
           <p data-l="en">Competitive rowing, national level in Ukraine (Candidate Master of Sport).</p>
+        </div>
         </div>
         </div>
       </div>
@@ -516,7 +522,7 @@ footer .wrap { padding-bottom: 0; }
 (function(){var r=document.documentElement,btn=document.getElementById('lang');
 function setLang(l){r.lang=l;btn.textContent=l==='en'?'FR':'EN';try{localStorage.setItem('lang',l)}catch(e){}}
 btn.textContent=r.lang==='en'?'FR':'EN';btn.onclick=function(){setLang(r.lang==='en'?'fr':'en')};
-var els=[].slice.call(document.querySelectorAll('.lattice,.sheet'));
+var els=[].slice.call(document.querySelectorAll('.sheet'));
 if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
 els.forEach(function(e){if(e.classList.contains('sheet'))e.classList.add('reveal-ready');io.observe(e)});

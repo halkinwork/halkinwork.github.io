@@ -2,7 +2,7 @@
 const V=850,RAPID=3200,LEAD=.5,EXIT=1.8;
 const BURN=4,SETTLE=1.2;
 let cuts=[],letters=[],key='',done,mask,grid,sparks=[],t0=null,hs=null,iDot=[0,0,10,10],lastT=0,curEl=0,pal=[],PM=380;
-function build(W,H,d){const c=document.createElement('canvas');c.width=W*d;c.height=H*d;const g=c.getContext('2d'),m=W<700;g.scale(d,d);g.font='800 100px "Segoe UI",system-ui,sans-serif';const ww=Math.max(g.measureText('Roman').width,g.measureText('Halkin').width),fs=Math.min(W*(m?.25:.17),H*.37,W*.88*100/ww);
+function build(W,H,d){const c=document.createElement('canvas');c.width=W*d;c.height=H*d;const g=c.getContext('2d'),m=W<700;g.scale(d,d);g.font='800 100px "Segoe UI",system-ui,sans-serif';const ww=Math.max(g.measureText('Roman').width,g.measureText('Halkin').width),col=W>860?(Math.min(W,1280)-2*Math.min(72,W*.05)-72)*7/12:W*.88,fs=Math.min(W*(m?.25:.17),H*.37,col*100/ww);
 g.font=`800 ${fs}px "Segoe UI",system-ui,sans-serif`;g.textBaseline='alphabetic';g.fillStyle='#000';
 const words=['Roman','Halkin'],base=[H*(W<700?.56:.47),H*(W<700?.56:.47)+fs*1.02];
 const bl=Math.min(...words.map(w=>g.measureText(w).actualBoundingBoxLeft)),x0=Math.max(20,Math.min(72,W*.05),(W-1280)/2+72)+bl;
@@ -43,9 +43,6 @@ done=document.createElement('canvas');done.width=w;done.height=h;
 grid=document.createElement('canvas');grid.width=W*d;grid.height=H*d;const q=grid.getContext('2d');q.scale(d,d);
 for(let x=0;x<=W;x+=40){q.strokeStyle=x%200?'rgba(235,227,215,.035)':'rgba(235,227,215,.08)';q.beginPath();q.moveTo(x+.5,0);q.lineTo(x+.5,H);q.stroke()}
 for(let y=0;y<=H;y+=40){q.strokeStyle=y%200?'rgba(235,227,215,.035)':'rgba(235,227,215,.08)';q.beginPath();q.moveTo(0,y+.5);q.lineTo(W,y+.5);q.stroke()}
-q.strokeStyle='rgba(235,227,215,.22)';q.fillStyle='rgba(172,161,150,.6)';q.font='10px ui-monospace,Consolas,monospace';
-for(let x=0;x<=W;x+=200){q.beginPath();q.moveTo(x+.5,H);q.lineTo(x+.5,H-9);q.stroke();q.fillText(String(x/4|0),x+4,H-12)}
-for(let y=0;y<=H;y+=200){q.beginPath();q.moveTo(W,y+.5);q.lineTo(W-9,y+.5);q.stroke();q.fillText(String(y/4|0),W-34,y-4)}
 PM=Math.round(380*d/(d>1?1.4:1));pal=[];for(let k=0;k<PM;k++){const age=(k+1)/PM;pal.push(`rgb(${age<.18?mix(HOT,ORG,age/.18):mix(ORG,INK,Math.min(1,(age-.18)/.82))})`)}
 t0=null;hs=null;sparks=[]}
 const mix=(a,b,f)=>a.map((v,k)=>Math.round(v+(b[k]-v)*f)),HOT=[255,250,235],ORG=[255,122,69],INK=[235,227,215];
@@ -86,8 +83,7 @@ const hud=[];
   fx(hs.x,hs.y,!far,null,axA);
   hud.push(['L2',hs.x,hs.y,far?'MOVE':(burn>=1?'DONE':'BURN '+Math.round(burn*100)+'%')])}}
 sparks=sparks.filter(s=>s[4]>0);x.lineWidth=1;for(const s of sparks){const nx=s[0]+s[2]*k60,ny=s[1]+s[3]*k60;x.strokeStyle=`rgba(255,${190+Math.round(s[4]*50)},${130+Math.round(s[4]*70)},${Math.min(1,s[4]*1.3)})`;x.beginPath();x.moveTo(s[0],s[1]);x.lineTo(nx-s[2]*.3,ny-s[3]*.3);x.stroke();s[0]=nx;s[1]=ny;s[3]+=.16*k60;s[4]-=.045*k60}
-x.fillStyle='rgba(172,161,150,.85)';x.font='11px ui-monospace,Consolas,monospace';x.textAlign='right';
-if(W>=700)hud.forEach((h,k)=>x.fillText(`${h[0]}  X ${(h[1]/4).toFixed(1).padStart(6)}   Y ${(h[2]/4).toFixed(1).padStart(6)}   ${h[3]}`,W-44,H-30-(hud.length-1-k)*15));x.textAlign='left';return fin&&!sparks.length});
+x.textAlign='left';return fin&&!sparks.length});
 // головка: острая белая точка и узкий ореол; без размытых пятен
 function head(x,hx,hy,beam){if(beam){const gr=x.createRadialGradient(hx,hy,0,hx,hy,9);gr.addColorStop(0,'rgba(255,214,170,.55)');gr.addColorStop(1,'rgba(255,122,69,0)');x.fillStyle=gr;x.beginPath();x.arc(hx,hy,9,0,6.3);x.fill();
  x.fillStyle='#fffaf0';x.beginPath();x.arc(hx,hy,1.7,0,6.3);x.fill()}else{x.fillStyle='rgba(172,161,150,.9)';x.beginPath();x.arc(hx,hy,1.4,0,6.3);x.fill()}}
