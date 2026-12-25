@@ -170,6 +170,19 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 @media (max-width: 560px) { .row--work { grid-template-columns: minmax(0, 1fr); } .thumb { width: 100%; height: auto; aspect-ratio: 4 / 3; margin-bottom: 8px; } }
 @media (max-width: 560px) { nav { column-gap: 10px; } }
 @media print { .thumb, .all { display: none !important; } #projets .row--work { grid-template-columns: minmax(0, 1fr) auto; } }
+@media screen {
+  .works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
+  .works.rows li, .works.rows li:first-child { border: 0; }
+  .works li:first-child { grid-column: 1 / -1; }
+  .works .row--work { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 0; }
+  .works .thumb { width: 100%; height: auto; aspect-ratio: auto; margin-bottom: 12px; }
+  .works h3 { font-size: 22px; }
+  .works li:not(:first-child) .thumb { aspect-ratio: 10 / 7; object-fit: contain; background: #fff; }
+  .works li:first-child h3 { font-size: clamp(24px, 3vw, 34px); }
+  .works .meta { text-align: left; margin-top: 6px; }
+  .works .row:hover h3, .works .row:hover .meta { color: inherit; }
+}
+@media screen and (max-width: 560px) { .works { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -177,7 +190,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <a class="brand" href="#top"><img class="on-light" src="img/rh-mark.png" alt="" width="30" height="30"><img class="on-dark" src="img/rh-mark-dark.png" alt="" width="30" height="30">Roman Halkin</a>
     <nav aria-label="Navigation">
-      <a href="architecture.html">Architecture</a>
+      <a href="#projets"><span data-l="fr">Projets</span><span data-l="en">Projects</span></a>
       <a href="#cv">CV</a>
       <a href="#contact">Contact</a>
       <button class="tool" id="lang" type="button" aria-label="Changer de langue / Change language">EN</button>
@@ -214,33 +227,33 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <section id="projets">
     <div class="wrap sec">
       <h2 class="keep" data-l="fr">Projets d'école</h2><h2 class="keep" data-l="en">School projects</h2>
-      <div><ul class="rows">
-        <li><a class="row row--work" href="architecture.html#vincennes"><img class="thumb" style="object-fit:contain" src="img/archi/v_place3-800.webp" alt="Photomontage du Fil de Vincennes" width="240" height="180" loading="lazy">
+      <div><ul class="rows works">
+        <li><div class="row row--work"><img class="thumb" src="img/archi/v_place3-800.webp" alt="Photomontage du Fil de Vincennes" width="800" height="600" loading="lazy">
           <div>
             <h3 data-l="fr">Le Fil de Vincennes</h3><h3 data-l="en">Le Fil de Vincennes</h3>
-            <p data-l="fr">Trois petits bâtiments en échafaudages modulaires (bar, cinéma, scène) interrompent le trajet direct entre les arrêts de transport en commun et proposent un autre passage à travers la ville. Dessins, maquettes d'étude, photomontage.</p>
-            <p data-l="en">Three small buildings made of modular scaffolding (bar, cinema, stage) break the direct route between transport stops and offer another way through the city. Drawings, study models, photomontage.</p>
+            <p data-l="fr">Trois petits bâtiments en échafaudages (bar, cinéma, scène) sur un trajet quotidien.</p>
+            <p data-l="en">Three small scaffolding buildings (bar, cinema, stage) on a daily route.</p>
           </div>
           <span class="meta">2025 – 2026</span>
-        </a></li>
-        <li><a class="row row--work" href="architecture.html#biblioteca"><img class="thumb" src="img/archi/lib_full-800.webp" alt="Axonométrie du Parque Biblioteca España" width="240" height="180" loading="lazy">
+        </div></li>
+        <li><div class="row row--work"><img class="thumb" src="img/archi/lib_full-800.webp" alt="Axonométrie du Parque Biblioteca España" width="800" height="600" loading="lazy">
           <div>
             <h3 data-l="fr">Parque Biblioteca España, Medellín</h3><h3 data-l="en">Parque Biblioteca España, Medellín</h3>
-            <p data-l="fr">Exercice de représentation d'un projet de Giancarlo Mazzanti : axonométrie du quartier sur son relief et des trois volumes de la bibliothèque.</p>
-            <p data-l="en">Representation study of a project by Giancarlo Mazzanti: axonometric of the hillside district and the three volumes of the library.</p>
+            <p data-l="fr">Représentation d'un projet de Giancarlo Mazzanti.</p>
+            <p data-l="en">Representation study of a project by Giancarlo Mazzanti.</p>
           </div>
           <span class="meta">Rhino, Photoshop</span>
-        </a></li>
-        <li><a class="row row--work" href="architecture.html#bluefest"><img class="thumb" src="img/archi/b_m500b-800.webp" alt="Maquette du site de Bluefest" width="240" height="180" loading="lazy">
+        </div></li>
+        <li><div class="row row--work"><img class="thumb" src="img/archi/b_m500b-800.webp" alt="Maquette du site de Bluefest" width="800" height="600" loading="lazy">
           <div>
             <h3 data-l="fr">Bluefest, Onzain</h3><h3 data-l="en">Bluefest, Onzain</h3>
-            <p data-l="fr">Installation temporaire et modulable en bois pour un festival sur le thème de l'eau : bar, piscine, scène. Coupes au 1:200, plan de situation au 1:500.</p>
-            <p data-l="en">A temporary, modular timber installation for a water-themed festival: bar, pool, stage. Sections at 1:200, site plan at 1:500.</p>
+            <p data-l="fr">Installation en bois pour un festival sur l'eau.</p>
+            <p data-l="en">Timber installation for a water festival.</p>
           </div>
           <span class="meta">2024 – 2025</span>
-        </a></li>
+        </div></li>
       </ul>
-      <p class="all"><a class="key" href="architecture.html"><span data-l="fr">Voir les projets et le portfolio PDF</span><span data-l="en">See the projects and PDF portfolio</span></a></p></div>
+      <p class="all"><a class="key" href="Roman_Halkin_Portfolio.pdf"><span data-l="fr">Portfolio PDF (24 pages)</span><span data-l="en">Portfolio PDF (24 pages, in French)</span></a></p></div>
     </div>
   </section>
 
