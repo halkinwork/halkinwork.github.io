@@ -184,22 +184,15 @@ header .wrap, .wrap { max-width: 1280px; padding-left: clamp(20px, 5vw, 72px); p
 .js .stage h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .stage h1 { font-size: clamp(64px, 16vw, 230px); line-height: .9; padding: 120px 5vw 0; }
 .js .stage.fail h1 { position: static; width: auto; height: auto; clip-path: none; }
-.hero { padding: 16px 0 var(--sec); grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap) 72px; align-items: start; }
+.hero { padding: 16px 0 var(--sec); grid-template-columns: minmax(0, 1fr); gap: var(--gap); align-items: start; }
 .hero .lead { margin: 0; font-size: clamp(20px, 2vw, 25px); color: var(--ink); max-width: 27em; }
 .hero .cv-actions { margin: 32px 0 0; }
-.shot { display: block; text-decoration: none; }
-.shot img { display: block; width: 100%; height: auto; aspect-ratio: 893 / 905; }
-.shot .meta { display: block; margin-top: 12px; font: 400 14px/1.5 var(--mono); color: var(--muted); }
 /* одна шкала кегля: 14 · 16 · 20 · 24 · заголовки */
 @media screen {
   body, header a, nav a, nav a span, .sheet .desc p, #perso .row p, .cv-block p, .cv-block li, .cv-block div, .cv-block b { font-size: 16px; }
   .hero .lead { font-size: 24px; }
 }
 @media screen and (max-width: 560px) { .hero .lead, .contact-list a { font-size: 20px; } }
-/* широкий экран: проект стоит во весь рост рядом с именем, а не под пустотой */
-@media screen and (min-width: 861px) {
-  .shot { position: relative; z-index: 1; margin-top: -365px; }
-}
 
 section { border: 0; padding: 0 0 var(--sec); }
 #projets .head, #perso h2, #cv h2, #contact h2 { border-top: 1px solid var(--rule-strong); }
@@ -209,31 +202,14 @@ section { border: 0; padding: 0 0 var(--sec); }
 .head h2 { border-top: 1px solid var(--rule-strong); }
 #perso .sec, #cv .sec, #contact .sec { grid-template-columns: minmax(0, 1fr); gap: 48px; }
 
-.sheet .wrap { padding-top: 48px; }
-.sheet + .sheet .wrap { padding-top: clamp(64px, 7vw, 96px); }
-.sheet .txt { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 8px 72px; align-items: start; margin-bottom: 32px; }
-.sheet .title { display: grid; gap: 16px; }
-.sheet .num { font: 400 14px/1 var(--mono); color: var(--accent); }
-.sheet h3 { font-size: clamp(28px, 3.2vw, 44px); line-height: 1.05; }
-.sheet .desc { display: grid; gap: 16px; padding-top: 30px; }
-.sheet .meta { font: 400 14px/1.5 var(--mono); color: var(--muted); }
-.board { display: grid; gap: 8px; color: #4d4946; }
-.sheet figure { margin: 0; }
-.sheet figure img { display: block; width: 100%; }
-.board .main img { aspect-ratio: 3 / 2; height: auto; object-fit: cover; }
-.board .main.cut { padding: 24px; background: var(--sheet); }
-.board .main.cut img { object-fit: contain; mix-blend-mode: multiply; filter: brightness(1.065); }
-.plates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); padding: 48px 32px 32px; background: var(--sheet); }
-.plates figure { display: flex; flex-direction: column; }
-.plates a { display: block; margin-top: auto; }
-.plates img { height: clamp(220px, 28vw, 380px); object-fit: contain; object-position: bottom; filter: invert(1) brightness(1.09); mix-blend-mode: multiply; }
-.viewer { border: 0; padding: 16px; width: min(96vw, 1200px); max-width: none; background: var(--sheet); cursor: zoom-out; }
-.viewer::backdrop { background: rgba(10, 8, 6, .86); }
-.viewer img { display: block; width: 100%; max-height: 86vh; object-fit: contain; filter: invert(1) brightness(1.09); mix-blend-mode: multiply; }
-.plates a { cursor: zoom-in; }
-@media screen and (max-width: 560px) { .viewer { overflow: auto; } .viewer img { width: 240%; max-width: none; max-height: none; } }
-.plates figcaption { margin-top: 16px; padding-top: 8px; border-top: 1px solid #b9b2a7; font: 400 14px/1.5 var(--mono); }
-#projets .all { margin: 48px 0 0; }
+.collage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 8px; margin-top: 32px; }
+.sheet a { display: block; text-decoration: none; }
+.sheet img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.sheet h3 { margin-top: 12px; font-size: 16px; letter-spacing: 0; }
+.sheet .meta { display: block; margin-top: 4px; font: 400 14px/1.5 var(--mono); color: var(--muted); }
+.sheet a:hover h3 { color: var(--accent); }
+.sheet p { display: none !important; }
+#projets .all { margin: 32px 0 0; }
 
 .rows--own { margin: 0; }
 .rows--own li, .rows--own li:first-child { border: 0; border-top: 1px solid var(--rule); }
@@ -252,39 +228,33 @@ section { border: 0; padding: 0 0 var(--sec); }
 .entry, .pairs { grid-template-columns: 144px minmax(0, 1fr); column-gap: 24px; }
 
 .contact-list { font-size: clamp(20px, 2.4vw, 24px); }
-.sheet .desc .meta a { color: inherit; display: inline-flex; align-items: center; min-height: 44px; }
-.sheet .desc .meta a:hover { color: var(--accent); }
 .contact-list a { overflow-wrap: anywhere; }
 footer .wrap { padding-bottom: 0; align-items: center; }
 footer .wrap::before { content: ""; width: 100%; margin-bottom: 20px; border-top: 1px solid var(--rule-strong); }
-.reveal-ready figure { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
-.reveal-ready.on figure { opacity: 1; transform: none; }
 @media (max-width: 860px) {
-  .hero, .sheet .txt, .cv-cols { grid-template-columns: minmax(0, 1fr); }
-  .sheet .desc { padding-top: 8px; }
+  .hero, .cv-cols { grid-template-columns: minmax(0, 1fr); }
   .rows--own .row { grid-template-columns: minmax(0, 1fr); }
   .rows--own h3, .rows--own p, .rows--own .meta { grid-column: 1; grid-row: auto; }
-  .plates { grid-template-columns: minmax(0, 1fr); padding: 32px 16px 16px; gap: 32px; }
-  .plates img { height: auto; max-height: 420px; }
-  .board .main.cut { padding: 8px; }
 }
 @media (max-width: 560px) {
   header .wrap { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
   nav { width: 100%; }
   .stage { height: clamp(320px, 45svh, 460px); }
   .entry, .pairs { grid-template-columns: minmax(0, 1fr); }
+  .collage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .collage .sheet:first-child { grid-column: 1 / -1; }
 }
-@media (prefers-reduced-motion: reduce) { .reveal-ready figure { opacity: 1; transform: none; transition: none; } }
 </style>
 <style media="print">
 :root, .light { color-scheme: light; --paper: #fff; --paper-2: #fff; --ink: #222; --ink-2: #222; --muted: #555; --rule: #bbb; --rule-strong: #222; --accent: #222; }
-.stage, .board, .sheet .num, #projets .all { display: none !important; }
-.sheet { padding: 0; }
-.sheet .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; padding: 3px 0; }
-.sheet .txt, .sheet .title, .sheet .desc { display: contents; }
+.stage, .sheet img, #projets .all { display: none !important; }
+.collage { display: block; margin: 0; }
+.sheet { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; padding: 3px 0; }
+.sheet a { display: contents; }
 .sheet h3 { font-size: 11px; margin: 0; }
-.sheet .meta { font-size: 9px; }
-.sheet p { order: 3; width: 100%; margin: 0; }
+.sheet .meta { font-size: 9px; margin: 0; }
+.sheet p { display: block !important; width: 100%; margin: 0; }
+html[lang="en"] .sheet p[data-l="fr"], html:not([lang="en"]) .sheet p[data-l="en"] { display: none !important; }
 .cv-cols, .cv-cols > div { display: block; }
 </style>
 </head>
@@ -313,56 +283,38 @@ footer .wrap::before { content: ""; width: 100%; margin-bottom: 20px; border-top
           <a class="key" data-l="fr" href="Roman_Halkin_CV_FR.pdf">CV (PDF)</a><a class="key" data-l="en" href="Roman_Halkin_CV_EN.pdf">CV (PDF)</a>
         </div>
       </div>
-      <a class="shot" href="#projets"><img src="img/archi/v26h-cut-800.webp" srcset="img/archi/v26h-cut-800.webp 800w, img/archi/v26h-cut-1600.webp 893w" sizes="(min-width: 861px) 520px, 100vw" alt="Maquette du module en treillis, Le Fil de Vincennes" width="893" height="905"><span class="meta"><span data-l="fr">Le Fil de Vincennes · maquette du module en treillis, S2 2025–2026</span><span data-l="en">Le Fil de Vincennes · model of the truss module, spring 2026</span></span></a>
     </div>
   </div>
 
   <section id="projets">
     <div class="wrap head"><h2 class="keep" data-l="fr">Projets d'école</h2><h2 class="keep" data-l="en">School projects</h2></div>
-    <div class="sheets">
-      <article class="sheet">
-        <div class="wrap">
-          <div class="txt">
-            <div class="title"><span class="num" aria-hidden="true">01</span><h3 data-l="fr">Le Fil de Vincennes</h3><h3 data-l="en">Le Fil de Vincennes</h3></div>
-            <div class="desc"><p data-l="fr">Trois petits bâtiments en échafaudages (bar, cinéma, scène) sur la place de la gare, un passage obligé entre deux arrêts de transport en commun.</p><p data-l="en">Three small scaffolding buildings (bar, cinema, stage) on the station square, which people cross between two modes of transport.</p><span class="meta"><span data-l="fr">S2 2025–2026 · projet individuel</span><span data-l="en">Spring 2026 · individual project</span></span><span class="meta"><a href="Roman_Halkin_Portfolio.pdf#page=2"><span data-l="fr">Dans le portfolio, page 2</span><span data-l="en">In the portfolio, page 2</span></a></span></div>
-          </div>
-          <div class="board">
-            <figure class="main"><img src="img/archi/v_place3-800.webp" srcset="img/archi/v_place3-800.webp 800w, img/archi/v_place3-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 1136px" alt="Photomontage du Fil de Vincennes" width="1600" height="1063" loading="lazy"></figure>
-            <div class="plates">
-          <figure><a href="img/archi/pl_v_bar.webp"><img src="img/archi/pl_v_bar.webp" alt="Food court / bar, coupe et plan" width="1400" height="838" loading="lazy"></a><figcaption><span data-l="fr">Food court / bar, coupe et plan</span><span data-l="en">Food court / bar, section and plan</span></figcaption></figure>
-          <figure><a href="img/archi/pl_v_cine.webp"><img src="img/archi/pl_v_cine.webp" alt="Cinéma, coupe et plan" width="821" height="1215" loading="lazy"></a><figcaption><span data-l="fr">Cinéma, coupe et plan</span><span data-l="en">Cinema, section and plan</span></figcaption></figure>
-          <figure><a href="img/archi/pl_v_scene.webp"><img src="img/archi/pl_v_scene.webp" alt="Scène, coupe et plan" width="1400" height="1275" loading="lazy"></a><figcaption><span data-l="fr">Scène, coupe et plan</span><span data-l="en">Stage, section and plan</span></figcaption></figure>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="sheet">
-        <div class="wrap">
-          <div class="txt">
-            <div class="title"><span class="num" aria-hidden="true">02</span><h3 data-l="fr">Bluefest, Onzain</h3><h3 data-l="en">Bluefest, Onzain</h3></div>
-            <div class="desc"><p data-l="fr">Installation en bois pour un festival sur le thème de l'eau.</p><p data-l="en">Timber installation for a water-themed festival.</p><span class="meta"><span data-l="fr">S2 2024–2025 · projet individuel</span><span data-l="en">Spring 2025 · individual project</span></span><span class="meta"><a href="Roman_Halkin_Portfolio.pdf#page=11"><span data-l="fr">Dans le portfolio, page 11</span><span data-l="en">In the portfolio, page 11</span></a></span></div>
-          </div>
-          <div class="board">
-            <figure class="main"><img src="img/archi/b_m500b-800.webp" srcset="img/archi/b_m500b-800.webp 800w, img/archi/b_m500b-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 1136px" alt="Maquette du site de Bluefest" width="1600" height="1168" loading="lazy"></figure>
-            <div class="plates">
-          <figure><a href="img/archi/pl_b_bar.webp"><img src="img/archi/pl_b_bar.webp" alt="Bar, coupe et plan" width="1400" height="1341" loading="lazy"></a><figcaption><span data-l="fr">Bar, coupe et plan</span><span data-l="en">Bar, section and plan</span></figcaption></figure>
-          <figure><a href="img/archi/pl_b_scene.webp"><img src="img/archi/pl_b_scene.webp" alt="Scène, coupe et plan" width="1255" height="1400" loading="lazy"></a><figcaption><span data-l="fr">Scène, coupe et plan</span><span data-l="en">Stage, section and plan</span></figcaption></figure>
-          <figure><a href="img/archi/pl_b_pool.webp"><img src="img/archi/pl_b_pool.webp" alt="Piscine, coupes" width="1204" height="761" loading="lazy"></a><figcaption><span data-l="fr">Piscine, coupes</span><span data-l="en">Pool, sections</span></figcaption></figure>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="sheet">
-        <div class="wrap">
-          <div class="txt">
-            <div class="title"><span class="num" aria-hidden="true">03</span><h3 data-l="fr">Parque Biblioteca España, Medellín</h3><h3 data-l="en">Parque Biblioteca España, Medellín</h3></div>
-            <div class="desc"><p data-l="fr">Représentation d'un projet de Giancarlo Mazzanti.</p><p data-l="en">Representation study of a project by Giancarlo Mazzanti.</p><span class="meta"><span data-l="fr">Projet individuel · Rhino, Photoshop</span><span data-l="en">Individual project · Rhino, Photoshop</span></span><span class="meta"><a href="Roman_Halkin_Portfolio.pdf#page=21"><span data-l="fr">Dans le portfolio, page 21</span><span data-l="en">In the portfolio, page 21</span></a></span></div>
-          </div>
-          <div class="board">
-            <figure class="main cut"><img src="img/archi/lib_full-800.webp" srcset="img/archi/lib_full-800.webp 800w, img/archi/lib_full-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 1136px" alt="Axonométrie du Parque Biblioteca España" width="1600" height="1121" loading="lazy"></figure>
-          </div>
-        </div>
-      </article>
+    <div class="wrap">
+      <div class="collage">
+        <article class="sheet">
+          <a href="Roman_Halkin_Portfolio.pdf#page=2">
+            <img src="img/archi/v_place3-800.webp" srcset="img/archi/v_place3-800.webp 800w, img/archi/v_place3-1600.webp 1600w" sizes="(max-width: 560px) 100vw, 400px" alt="Photomontage du Fil de Vincennes" width="1600" height="1063" loading="lazy">
+            <h3>Le Fil de Vincennes</h3>
+            <span class="meta"><span data-l="fr">S2 2025–2026 · projet individuel</span><span data-l="en">Spring 2026 · individual project</span></span>
+          </a>
+          <p data-l="fr">Trois petits bâtiments en échafaudages sur la place de la gare.</p><p data-l="en">Three small scaffolding buildings on the station square.</p>
+        </article>
+        <article class="sheet">
+          <a href="Roman_Halkin_Portfolio.pdf#page=11">
+            <img src="img/archi/b_m500b-800.webp" srcset="img/archi/b_m500b-800.webp 800w, img/archi/b_m500b-1600.webp 1600w" sizes="(max-width: 560px) 100vw, 400px" alt="Maquette du site de Bluefest" width="1600" height="1168" loading="lazy">
+            <h3>Bluefest, Onzain</h3>
+            <span class="meta"><span data-l="fr">S2 2024–2025 · projet individuel</span><span data-l="en">Spring 2025 · individual project</span></span>
+          </a>
+          <p data-l="fr">Installation en bois pour un festival sur le thème de l'eau.</p><p data-l="en">Timber installation for a water-themed festival.</p>
+        </article>
+        <article class="sheet">
+          <a href="Roman_Halkin_Portfolio.pdf#page=21">
+            <img src="img/archi/lib_full-800.webp" srcset="img/archi/lib_full-800.webp 800w, img/archi/lib_full-1600.webp 1600w" sizes="(max-width: 560px) 100vw, 400px" alt="Axonométrie du Parque Biblioteca España" width="1600" height="1121" loading="lazy">
+            <h3>Parque Biblioteca España</h3>
+            <span class="meta"><span data-l="fr">Représentation · Rhino, Photoshop</span><span data-l="en">Representation study · Rhino, Photoshop</span></span>
+          </a>
+          <p data-l="fr">Représentation d'un projet de Giancarlo Mazzanti, à Medellín.</p><p data-l="en">Representation study of a project by Giancarlo Mazzanti, Medellín.</p>
+        </article>
+      </div>
     </div>
     <div class="wrap"><p class="all"><a class="key" href="Roman_Halkin_Portfolio.pdf"><span data-l="fr">Portfolio complet, PDF (24 pages)</span><span data-l="en">Full portfolio, PDF (24 pages, in French)</span></a></p></div>
   </section>
@@ -530,10 +482,6 @@ footer .wrap::before { content: ""; width: 100%; margin-bottom: 20px; border-top
 (function(){var r=document.documentElement,btn=document.getElementById('lang');
 function setLang(l){r.lang=l;btn.textContent=l==='en'?'FR':'EN';try{localStorage.setItem('lang',l)}catch(e){}}
 btn.textContent=r.lang==='en'?'FR':'EN';btn.onclick=function(){setLang(r.lang==='en'?'fr':'en')};
-var els=[].slice.call(document.querySelectorAll('.sheet'));
-if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
-var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
-els.forEach(function(e){if(e.classList.contains('sheet'))e.classList.add('reveal-ready');io.observe(e)});
 })();
 const Q=new URLSearchParams(location.search),SEEK=+Q.get('seek')||0;
 function scene(draw){const hero=document.querySelector('.stage'),c=hero.querySelector('canvas'),x=c.getContext('2d');let W,H,frozen=false,rt;
@@ -545,7 +493,5 @@ addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const w=c.cli
 requestAnimationFrame(f)}
 </script>
 <script>document.fonts.load('600 100px "Red Hat Display"').catch(function(){}).then(function(){var s=document.createElement('script');s.src='laser.js';document.body.appendChild(s)})</script>
-<dialog class="viewer"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""></dialog>
-<script>(function(){var d=document.querySelector('.viewer'),i=d.querySelector('img');if(!d.showModal)return;document.querySelectorAll('.plates a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();i.src=a.href;i.alt=a.querySelector('img').alt;d.showModal()})});d.addEventListener('click',function(){d.close()})})()</script>
 </body>
 </html>
