@@ -11,6 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Roman Halkin — Étudiant en architecture, recherche un stage">
 <meta property="og:description" content="Étudiant en architecture (L2) à l'ENSA Paris-Est, à la recherche d'un stage d'un mois. Projets, CV et contact.">
+<meta property="og:image" content="https://halkinwork.github.io/img/og.jpg">
 <meta property="og:url" content="https://halkinwork.github.io/">
 <link rel="canonical" href="https://halkinwork.github.io/">
 <script>(function(){var r=document.documentElement,l;try{l=localStorage.getItem('lang')}catch(e){}
@@ -197,7 +198,7 @@ header .wrap, .wrap { max-width: 1280px; padding-left: clamp(20px, 5vw, 72px); p
 @media screen and (max-width: 560px) { .hero .lead, .contact-list a { font-size: 20px; } }
 /* широкий экран: проект стоит во весь рост рядом с именем, а не под пустотой */
 @media screen and (min-width: 861px) {
-  .shot { position: relative; z-index: 1; margin-top: -300px; }
+  .shot { position: relative; z-index: 1; margin-top: -365px; }
 }
 
 section { border: 0; padding: 0 0 var(--sec); }
@@ -230,6 +231,7 @@ section { border: 0; padding: 0 0 var(--sec); }
 .viewer::backdrop { background: rgba(10, 8, 6, .86); }
 .viewer img { display: block; width: 100%; max-height: 86vh; object-fit: contain; filter: invert(1) brightness(1.09); mix-blend-mode: multiply; }
 .plates a { cursor: zoom-in; }
+@media screen and (max-width: 560px) { .viewer { overflow: auto; } .viewer img { width: 240%; max-width: none; max-height: none; } }
 .plates figcaption { margin-top: 16px; padding-top: 8px; border-top: 1px solid #b9b2a7; font: 400 14px/1.5 var(--mono); }
 #projets .all { margin: 48px 0 0; }
 
@@ -304,14 +306,14 @@ footer .wrap::before { content: ""; width: 100%; margin-bottom: 20px; border-top
   <div class="wrap">
     <div class="hero">
       <div>
-        <p class="lead" data-l="fr">Étudiant en architecture à l'ENSA Paris-Est, je cherche un stage d'un mois en agence. J'utilise AutoCAD, Rhino, InDesign et Photoshop, et je réalise des maquettes, notamment à la découpe laser.</p>
-        <p class="lead" data-l="en">Architecture student at ENSA Paris-Est, looking for a one-month internship in an architecture practice. I work in AutoCAD, Rhino, InDesign and Photoshop, make physical models and use the laser cutter.</p>
+        <p class="lead" data-l="fr">Étudiant en 2e année d'architecture à l'ENSA Paris-Est, je cherche un stage d'un mois en agence. J'utilise AutoCAD, Rhino, InDesign et Photoshop, et je réalise des maquettes, notamment à la découpe laser.</p>
+        <p class="lead" data-l="en">Second-year architecture student at ENSA Paris-Est, looking for a one-month internship in an architecture practice. I work in AutoCAD, Rhino, InDesign and Photoshop, make physical models and use the laser cutter.</p>
         <div class="cv-actions">
           <a class="key key--main" href="#projets"><span data-l="fr">Voir les projets</span><span data-l="en">See the projects</span></a>
           <a class="key" data-l="fr" href="Roman_Halkin_CV_FR.pdf">CV (PDF)</a><a class="key" data-l="en" href="Roman_Halkin_CV_EN.pdf">CV (PDF)</a>
         </div>
       </div>
-      <a class="shot" href="#projets"><img src="img/archi/v26h-800.webp" srcset="img/archi/v26h-800.webp 800w, img/archi/v26h-1600.webp 1065w" sizes="(min-width: 861px) 520px, 100vw" alt="Maquette du module en treillis, Le Fil de Vincennes" width="1065" height="971"><span class="meta"><span data-l="fr">Le Fil de Vincennes · maquette du module en treillis</span><span data-l="en">Le Fil de Vincennes · model of the truss module</span></span></a>
+      <a class="shot" href="#projets"><img src="img/archi/v26h-800.webp" srcset="img/archi/v26h-800.webp 800w, img/archi/v26h-1600.webp 1065w" sizes="(min-width: 861px) 520px, 100vw" alt="Maquette du module en treillis, Le Fil de Vincennes" width="1065" height="971"><span class="meta"><span data-l="fr">Le Fil de Vincennes · maquette du module en treillis, S2 2025–2026</span><span data-l="en">Le Fil de Vincennes · model of the truss module, spring 2026</span></span></a>
     </div>
   </div>
 
@@ -543,7 +545,7 @@ addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const w=c.cli
 requestAnimationFrame(f)}
 </script>
 <script>document.fonts.load('600 100px "Red Hat Display"').catch(function(){}).then(function(){var s=document.createElement('script');s.src='laser.js';document.body.appendChild(s)})</script>
-<dialog class="viewer"><img alt=""></dialog>
+<dialog class="viewer"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""></dialog>
 <script>(function(){var d=document.querySelector('.viewer'),i=d.querySelector('img');if(!d.showModal)return;document.querySelectorAll('.plates a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();i.src=a.href;i.alt=a.querySelector('img').alt;d.showModal()})});d.addEventListener('click',function(){d.close()})})()</script>
 </body>
 </html>
