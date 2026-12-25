@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mentions légales — Roman Halkin</title>
+<title>Mentions · Roman Halkin</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1b1f26">
-<link rel="icon" href="img/favicon.png" sizes="512x512">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<script>(function(){var q=window.matchMedia('(prefers-color-scheme: light)'),r=document.documentElement;function a(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var t=s==='papier'||s==='ardoise'?s:(q.matches?'papier':'ardoise');r.setAttribute('data-theme',t);document.querySelector('meta[name="theme-color"]').setAttribute('content',t==='papier'?'#f4f0e8':'#1b1f26')}a();if(q.addEventListener)q.addEventListener('change',a)})();</script>
+<meta name="theme-color" content="#171412">
+<link rel="icon" href="img/favicon.png?v=2" sizes="512x512">
+<link rel="icon" href="img/favicon.svg?v=2" type="image/svg+xml">
+<script>(function(){var q=window.matchMedia('(prefers-color-scheme: light)'),r=document.documentElement;function a(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var t=s==='papier'||s==='ardoise'?s:'ardoise';r.setAttribute('data-theme',t);document.querySelector('meta[name="theme-color"]').setAttribute('content',t==='papier'?'#f4f0e8':'#171412')}a();if(q.addEventListener)q.addEventListener('change',a)})();</script>
 <style>
 /* Hallmark · theme: furrow (adapté) · palettes: ardoise (défaut) + papier · page secondaire */
 @font-face { font-family: "Red Hat Display"; src: url("fonts/red-hat-display-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 @font-face { font-family: "Red Hat Text"; src: url("fonts/red-hat-text-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Red Hat Text"; src: url("fonts/red-hat-text-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-[data-theme="ardoise"] { color-scheme: dark; --paper: oklch(23% 0.012 250); --paper-2: oklch(27.5% 0.013 250); --ink: oklch(94% 0.008 85); --ink-2: oklch(86% 0.01 85); --muted: oklch(73% 0.012 85); --rule: oklch(37% 0.014 250); --accent: oklch(76% 0.12 70); }
+[data-theme="ardoise"] { color-scheme: dark; --paper: #171412; --paper-2: #221e1b; --ink: #ebe3d7; --ink-2: #d3cabd; --muted: #aca196; --rule: #37302b; --accent: #ff7a45; }
 [data-theme="papier"] { color-scheme: light; --paper: oklch(96% 0.011 85); --paper-2: oklch(99% 0.005 85); --ink: oklch(20% 0.008 60); --ink-2: oklch(30% 0.008 60); --muted: oklch(45% 0.012 60); --rule: oklch(87% 0.014 85); --accent: oklch(58% 0.15 42); }
 * { box-sizing: border-box; }
 html, body { overflow-x: clip; }
 body { margin: 0; background: var(--paper); color: var(--ink-2); font: 17px/1.6 "Red Hat Text", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
 a { color: var(--ink); text-underline-offset: 4px; }
-a:hover { color: var(--accent); }
+@media (hover: hover) { a:hover { color: var(--accent); } }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px 80px; }
 nav { display: flex; justify-content: space-between; align-items: center; min-height: 72px; border-bottom: 1px solid var(--rule); margin-bottom: 48px; }
@@ -32,6 +32,7 @@ p { margin: 0 0 12px; }
 .mode svg { width: 18px; height: 18px; }
 [data-theme="ardoise"] .moon, [data-theme="papier"] .sun { display: none; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+html { -webkit-tap-highlight-color: transparent; }
 </style>
 </head>
 <body>
@@ -57,7 +58,6 @@ p { margin: 0 0 12px; }
   <h2>Données personnelles</h2>
   <p>Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. Les polices sont hébergées sur le site lui-même. Il ne contient pas de formulaire : les informations que vous transmettez par téléphone ou par e-mail servent uniquement à répondre à votre demande et ne sont pas cédées à des tiers.</p>
   <p>Si vous choisissez le thème clair, ce choix est enregistré dans votre navigateur (stockage local, pas un cookie) et n'est transmis à personne.</p>
-  <p>La vidéo de démonstration est hébergée par YouTube (mode de confidentialité renforcée) et ne se charge que lorsque vous cliquez sur « Lire ». Les règles de confidentialité de Google s'appliquent alors.</p>
   <p>Vous pouvez demander l'accès, la rectification ou la suppression de vos données à l'adresse ci-dessus.</p>
 
   <h2 id="prospection">Si vous avez reçu un e-mail de ma part</h2>
@@ -69,7 +69,7 @@ p { margin: 0 0 12px; }
 </div>
 <script>
 (function(){var b=document.getElementById('mode'),r=document.documentElement,m=document.querySelector('meta[name="theme-color"]');
-function s(t){r.setAttribute('data-theme',t);m.setAttribute('content',t==='papier'?'#f4f0e8':'#1b1f26');b.setAttribute('aria-label',t==='papier'?'Passer en thème sombre':'Passer en thème clair');}
+function s(t){r.setAttribute('data-theme',t);m.setAttribute('content',t==='papier'?'#f4f0e8':'#171412');b.setAttribute('aria-label',t==='papier'?'Passer en thème sombre':'Passer en thème clair');}
 s(r.getAttribute('data-theme'));
 b.addEventListener('click',function(){var t=r.getAttribute('data-theme')==='papier'?'ardoise':'papier';s(t);try{localStorage.setItem('theme',t)}catch(e){}});})();
 </script>

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roman Halkin — Étudiant en architecture, ENSA Paris-Est</title>
+<title>Roman Halkin</title>
 <meta name="description" content="Roman Halkin, étudiant en architecture (L2) à l'ENSA Paris-Est. Projets, CV et contact.">
 <meta name="theme-color" content="#171412">
-<link rel="icon" href="img/favicon.png" sizes="512x512">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.png?v=2" sizes="512x512">
+<link rel="icon" href="img/favicon.svg?v=2" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Roman Halkin — Étudiant en architecture, ENSA Paris-Est">
 <meta property="og:description" content="Étudiant en architecture (L2) à l'ENSA Paris-Est. Projets, CV et contact.">
@@ -37,7 +37,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 body { margin: 0; background: var(--paper); color: var(--ink-2); font: 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
 html[lang="en"] [data-l="fr"], html:not([lang="en"]) [data-l="en"] { display: none !important; }
 a { color: var(--ink); text-underline-offset: 4px; text-decoration-thickness: 1px; }
-a:hover { color: var(--accent); }
+@media (hover: hover) { a:hover { color: var(--accent); } }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
 h1, h2, h3 { font-family: var(--display); font-weight: 600; color: var(--ink); margin: 0; letter-spacing: -.03em; }
@@ -52,9 +52,9 @@ header .wrap { display: flex; align-items: center; justify-content: space-betwee
 .brand img.on-dark { display: block; }
 nav { display: flex; align-items: center; gap: 4px 22px; flex-wrap: wrap; justify-content: flex-end; font-size: 15px; }
 nav a { text-decoration: none; color: var(--ink-2); padding: 12px 0; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
-nav a:hover { color: var(--accent); }
+@media (hover: hover) { nav a:hover { color: var(--accent); } }
 .tool { font: 500 14px/1 var(--mono); color: var(--ink-2); background: none; border: 1px solid var(--rule); border-radius: 4px; padding: 8px 10px; cursor: pointer; min-height: 44px; min-width: 44px; }
-.tool:hover { border-color: var(--ink); color: var(--ink); }
+@media (hover: hover) { .tool:hover { border-color: var(--ink); color: var(--ink); } }
 
 .hero { padding: clamp(56px, 9vw, 112px) 0 clamp(56px, 8vw, 96px); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 96px); align-items: end; }
 .hero h1 { font-size: clamp(46px, 8.4vw, 104px); line-height: .94; letter-spacing: -.045em; }
@@ -78,13 +78,13 @@ section { border-top: 1px solid var(--rule-strong); padding: clamp(56px, 8vw, 96
 .row h3 { font-size: clamp(24px, 3vw, 34px); line-height: 1.1; }
 .row p { color: var(--ink-2); margin-top: 8px; max-width: 34em; }
 .row .meta { font: 400 14px/1.4 var(--mono); color: var(--muted); text-align: right; white-space: nowrap; }
-.row:hover h3, .row:hover .meta { color: var(--accent); }
+@media (hover: hover) { .row:hover h3, .row:hover .meta { color: var(--accent); } }
 
 .cv-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
 .key { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border: 1px solid var(--ink); border-radius: 4px; text-decoration: none; font-weight: 500; font-size: 16px; color: var(--ink); }
-.key:hover { background: var(--ink); color: var(--paper); }
+@media (hover: hover) { .key:hover { background: var(--ink); color: var(--paper); } }
 .key--main { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.key--main:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+@media (hover: hover) { .key--main:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); } }
 .cv-block { padding: 0 0 36px; }
 .cv-block + .cv-block { border-top: 1px solid var(--rule); padding-top: 32px; }
 .cv-block h3 { font-size: 15px; font-family: var(--mono); font-weight: 400; letter-spacing: 0; color: var(--muted); margin-bottom: 20px; }
@@ -171,9 +171,11 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .works li:not(:first-child) .thumb { aspect-ratio: 10 / 7; object-fit: contain; background: #fff; }
   .works li:first-child h3 { font-size: clamp(24px, 3vw, 34px); }
   .works .meta { text-align: left; margin-top: 6px; }
-  .works .row:hover h3, .works .row:hover .meta { color: inherit; }
+  @media (hover: hover) { .works .row:hover h3, .works .row:hover .meta { color: inherit; } }
 }
 @media screen and (max-width: 560px) { .works { grid-template-columns: minmax(0, 1fr); } }
+html { -webkit-tap-highlight-color: transparent; }
+@media screen and (max-width: 560px) { .stage { margin-top: 24px; } }
 </style>
 <style media="screen">
 /* Одна система: два тона (стол и бумага), один акцент, шаг 8 px */
@@ -208,7 +210,7 @@ section { border: 0; padding: 0 0 var(--sec); }
 .sheet img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 .sheet h3 { margin-top: 12px; font-size: 16px; letter-spacing: 0; }
 .sheet .meta { display: block; margin-top: 4px; font: 400 14px/1.5 var(--mono); color: var(--muted); }
-.sheet a:hover h3 { color: var(--accent); }
+@media (hover: hover) { .sheet a:hover h3 { color: var(--accent); } }
 .sheet p { display: none !important; }
 #projets .all { margin: 32px 0 0; }
 
