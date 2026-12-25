@@ -43,7 +43,6 @@ done=document.createElement('canvas');done.width=w;done.height=h;
 grid=document.createElement('canvas');grid.width=W*d;grid.height=H*d;const q=grid.getContext('2d');q.scale(d,d);
 for(let x=x0%40;x<=W;x+=40){q.strokeStyle=x%200?'rgba(235,227,215,.035)':'rgba(235,227,215,.08)';q.beginPath();q.moveTo(x+.5,0);q.lineTo(x+.5,H);q.stroke()}
 for(let y=0;y<=H;y+=40){q.strokeStyle=y%200?'rgba(235,227,215,.035)':'rgba(235,227,215,.08)';q.beginPath();q.moveTo(0,y+.5);q.lineTo(W,y+.5);q.stroke()}
-q.font=g.font;q.textBaseline='alphabetic';q.fillStyle='rgba(235,227,215,.09)';words.forEach((w,r)=>q.fillText(w,x0,base[r]));
 PM=Math.round(380*d/(d>1?1.4:1));pal=[];for(let k=0;k<PM;k++){const age=(k+1)/PM;pal.push(`rgb(${age<.18?mix(HOT,ORG,age/.18):mix(ORG,INK,Math.min(1,(age-.18)/.82))})`)}
 t0=null;hs=null;sparks=[]}
 const mix=(a,b,f)=>a.map((v,k)=>Math.round(v+(b[k]-v)*f)),HOT=[255,250,235],ORG=[255,122,69],INK=[235,227,215];
